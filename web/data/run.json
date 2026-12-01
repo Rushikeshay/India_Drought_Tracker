@@ -1,5 +1,5 @@
 {
- "run_at_utc":"2026-11-29 20:51",
+ "run_at_utc":"2026-12-01 02:54",
  "publish":true,
  "steps":{
   "rain_official":{
@@ -8,11 +8,11 @@
   },
   "rain":{
    "ok":true,
-   "seconds":47
+   "seconds":14
   },
   "groundwater":{
    "ok":true,
-   "seconds":156
+   "seconds":199
   },
   "idm":{
    "ok":true,
@@ -24,7 +24,7 @@
   },
   "history":{
    "ok":true,
-   "seconds":203
+   "seconds":281
   },
   "check":{
    "ok":true,
