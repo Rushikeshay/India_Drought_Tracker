@@ -1,22 +1,22 @@
 {
- "run_at_utc":"2026-12-02 11:13",
+ "run_at_utc":"2026-12-03 15:19",
  "publish":true,
  "steps":{
   "rain_official":{
    "ok":true,
-   "seconds":11
+   "seconds":9
   },
   "rain":{
    "ok":true,
-   "seconds":16
+   "seconds":14
   },
   "groundwater":{
    "ok":true,
-   "seconds":237
+   "seconds":195
   },
   "idm":{
    "ok":true,
-   "seconds":3
+   "seconds":4
   },
   "classify":{
    "ok":true,
@@ -24,7 +24,7 @@
   },
   "history":{
    "ok":true,
-   "seconds":467
+   "seconds":286
   },
   "check":{
    "ok":true,
