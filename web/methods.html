@@ -19,91 +19,214 @@
   <header class="site-head">
     <div class="brand">
       <h1>India Drought & Groundwater Watch</h1>
-      <p>Hidden drought: where rain looks normal but groundwater is running low</p>
+      <p class="gap">Drought is declared mainly on rainfall, so a district with normal rain and falling groundwater gets no declaration. This site shows both, for every district.</p>
     </div>
-    <nav class="view-tabs" aria-label="Views">
+    <nav class="site-nav" aria-label="Site">
       <a href="index.html">Map</a>
       <a href="index.html#table">Table</a>
-    </nav>
-    <nav class="site-nav">
       <a href="methods.html" aria-current="page">Methods</a>
-      <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      <button id="theme" class="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
     </nav>
   </header>
 
-  <article class="doc">
+  <main class="doc">
     <h1>How this works</h1>
-    <p>In India, a district can be declared in drought mainly on the basis of rainfall. Groundwater is only an optional "impact indicator" (<a href="https://vedas.sac.gov.in/static/pdf/Drought%20Manual-2020.pdf">Manual for Drought Management 2020</a>, Ministry of Agriculture & Farmers Welfare, §3.2–3.3). So a district with normal rain but falling groundwater can't be declared ("hidden drought"), and a district with poor rain but healthy groundwater may be declared while it is actually buffered. This site puts both signals side by side for every district.</p>
-    <p><strong>This site is not an official drought declaration.</strong> It is an independent view built from public government data.</p>
+    <div class="intro">
+      <p>In India, a district can be declared in drought mainly on the basis of rainfall. Groundwater is only an optional "impact indicator" (<a href="https://vedas.sac.gov.in/static/pdf/Drought%20Manual-2020.pdf">Manual for Drought Management 2020</a>, Ministry of Agriculture & Farmers Welfare, §3.2–3.3). So a district with normal rain but falling groundwater can't be declared ("hidden drought"), and a district with poor rain but healthy groundwater may be declared while it is actually buffered. This site puts both signals side by side for every district.</p>
+      <p><strong>This site is not an official drought declaration.</strong> It is an independent view built from public government data.</p>
+      <p>This page follows the district panel on the map from top to bottom, one card at a time, in the same colours.</p>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <a class="topic-quadrant" href="#categories">Overall category</a>
+      <a class="topic-rain" href="#rain">🌧️ Rain</a>
+      <a class="topic-gw" href="#groundwater">💧 Groundwater</a>
+      <a class="topic-stress" href="#stress">🚰 Pumping vs recharge</a>
+      <a class="topic-idm" href="#drought-index">🌵 Drought index</a>
+      <a class="topic-history" href="#history">🗓️ Over time</a>
+      <a href="#boundaries">Boundaries</a>
+      <a href="#limits">Limits</a>
+      <a href="#about">About</a>
+    </nav>
 
-    <h2 id="categories">The four categories</h2>
-    <table>
-      <tr><th></th><th>Groundwater OK</th><th>Groundwater low</th></tr>
-      <tr><th>Rain OK</th><td><strong>Fine</strong></td><td><strong>Hidden drought</strong></td></tr>
-      <tr><th>Rain short</th><td><strong>Buffered</strong></td><td><strong>Double drought</strong></td></tr>
-    </table>
-    <p>A district shows <strong>No data</strong> when either side can't be judged: too few groundwater wells, wells too new to compare with past years, no rain data, or a rain season that started less than 15 days ago (for example the October–December monsoon districts in early October). Hover over the district to see which.</p>
+    <section class="card mcard topic-quadrant" id="categories">
+      <header class="card-head"><span class="ico" aria-hidden="true">🧭</span><h2>Overall category</h2><span class="layer">Map layer: Drought category</span></header>
+      <p class="lead">This card gives the district one of four categories from two questions: was this season's rain short (see <a href="#rain">Rain</a>), and is groundwater low (see <a href="#groundwater">Groundwater</a>)? "Early signal" means the groundwater side rests on only 2–4 years of well records.</p>
+      <table class="quad-table">
+        <tr><th></th><th>Groundwater OK</th><th>Groundwater low</th></tr>
+        <tr><th>Rain OK</th><td class="light-text" style="background:var(--q-fine)">Fine<small>Rain normal, groundwater at usual levels</small></td><td style="background:var(--q-hidden)">Hidden drought<small>Rain looked normal, but groundwater is low</small></td></tr>
+        <tr><th>Rain short</th><td style="background:var(--q-buffered)">Buffered<small>Rain short, groundwater holding up for now</small></td><td style="background:var(--q-double)">Double drought<small>Rain short and groundwater low</small></td></tr>
+      </table>
+      <p><strong>Hidden drought</strong> is the case this site exists for: rainfall-based declarations miss it. <strong>Buffered</strong> districts may be declared on rain alone while their groundwater still holds up.</p>
+      <p>A district shows <strong>No data</strong> when either side can't be judged: too few groundwater wells, wells too new to compare with past years, no rain data, or a rain season that started less than 15 days ago (for example the October–December monsoon districts in early October). Hover over the district to see which.</p>
+    </section>
 
-    <h2 id="rain">Rain: when is it "short"?</h2>
-    <p>The Drought Manual's first trigger is "rainfall deviation <em>or</em> SPI <em>or</em> dry spell" (<a href="https://vedas.sac.gov.in/static/pdf/Drought%20Manual-2020.pdf">Drought Manual 2020</a>, §3.2.1 and §3.3.1). Rain therefore counts as short if <strong>any one</strong> of these holds for the district's current or most recent season:</p>
-    <table>
-      <tr><th>Test</th><th>Rule</th><th>Based on</th></tr>
-      <tr><td>Rainfall deviation</td><td>IMD category <em>Deficient</em> or worse (20% or more below normal)</td><td>IMD's rainfall categories (Drought Manual Table 3.1)</td></tr>
-      <tr><td>SPI</td><td>Standardised Precipitation Index for the season of −1.0 or lower ("moderately dry")</td><td>McKee, Doesken & Kleist (1993), <em>8th Conference on Applied Climatology</em>; SPI is recommended in the Drought Manual §3.2.1(C)</td></tr>
-      <tr><td>Dry spell</td><td>4 or more consecutive weeks, each with less than half the normal rain for that week</td><td>Drought Manual §3.2.1(B): "consecutive 3–4 weeks… with rainfall less than 50% of the normal in each of the weeks"; "usually 4 weeks"</td></tr>
-    </table>
-    <p>Weeks are IMD's standard meteorological weeks. A week only counts once the season's rain is normally under way (its normal is at least half the season's average week), standing in for the manual's "after the due date for the onset of monsoon". We chose 4 weeks rather than 3 after testing every season since 1971: at 3 weeks the test fired in 41% of all district-seasons, at 4 weeks in 19%.</p>
-    <p>The dry-spell test catches badly timed seasons. Gujarat in 2023 had above-normal rain overall but almost no rain for five weeks in August, so its districts count as rain short. The district panel always says which test applied.</p>
-    <p><strong>Seasons.</strong> June–September (south-west monsoon) for most districts. For the 99 districts IMD reports under the October–December monsoon (its subdivisions Coastal Andhra Pradesh & Yanam, Rayalaseema, Tamil Nadu–Puducherry–Karaikal, South Interior Karnataka, and Kerala & Mahe, taken from <a href="https://mausam.imd.gov.in/responsive/rainfall_statistics.php">IMD's district rainfall statistics</a>), the season switches on 1 October. Outside a season, the last completed season is shown.</p>
-    <p><strong>Which number.</strong> The headline departure is <strong>IMD's official district figure</strong>, read daily from <a href="https://mausam.imd.gov.in/responsive/rainfall_statistics.php">IMD's district rainfall statistics</a> (mausam.imd.gov.in). Where IMD doesn't list a district (about 70), we use <strong>IMD's 0.25° gridded daily rainfall</strong> (Pai et al., 2014, <em>Mausam</em> 65(1):1–18; downloaded from <a href="https://imdpune.gov.in/">imdpune.gov.in</a>) averaged over the district's area, labelled "gridded". The grid also provides the dry-spell and SPI tests and all past years. Normals are 1971–2020, the period IMD uses. At the level of IMD's 36 subdivisions, our gridded departures match IMD's published ones to within 2 percentage points (median).</p>
+    <section class="card mcard topic-rain" id="rain">
+      <header class="card-head"><span class="ico" aria-hidden="true">🌧️</span><h2>Rain this season</h2><span class="layer">Map layer: Rain this season</span></header>
+      <p class="lead">This card compares the season's rain with normal (shown as "% of normal", which is 100% plus IMD's departure) and shows the three tests that decide whether the rain counts as short.</p>
 
-    <h2 id="groundwater">Groundwater: when is it "low"?</h2>
-    <p>Well levels come from the <a href="https://cgwb.gov.in/">Central Ground Water Board (CGWB)</a>, downloaded from the <a href="https://nwdp.nwic.gov.in/organization/cgwb">National Water Data Portal</a> (Ministry of Jal Shakti): the "Ground Water Level (Manual – Quarterly)" records from 1994 and the "Ground Water Level (Telemetry – Six Hourly)" records from automatic wells. Manual wells are read four times a year (January, pre-monsoon April–May, August, November); automatic wells every six hours, which we reduce to the same four seasons.</p>
-    <p>Each well is compared only with <strong>its own past readings at the same time of year</strong>:</p>
-    <ul>
-      <li><strong>Percentile</strong>: the share of past years in which water was <em>shallower</em> than now. 10 means water is deeper now than in 90% of past years. <strong>20 or less counts as low.</strong></li>
-      <li>The district value is the median across its wells.</li>
-    </ul>
-    <table>
-      <tr><th>Confidence</th><th>Rule</th></tr>
-      <tr><td>Full</td><td>5 or more wells, each with 10 or more years of history for that time of year</td></tr>
-      <tr><td>Short record</td><td>3 or more wells with 5 or more years</td></tr>
-      <tr><td>Provisional</td><td>at least 1 well with 2–4 years. Shown in a lighter shade. With so few years, "deepest on record" is easy to reach, so treat it as an early signal.</td></tr>
-      <tr><td>Level only</td><td>wells are reporting but have no history yet: depth and change are shown, but no category</td></tr>
-    </table>
-    <p>Most automatic wells started in 2023, so many districts are provisional today. Each year adds one more year of history. Where a new automatic well sits at the same site as an older manual well (within 50 m) and their readings agree (within 1.5 m in at least two shared seasons), the old manual record becomes its history. Wells are assigned to districts by their location, not by the district name in the source file. Physically impossible values (shallower than −5 m or deeper than 150 m) are removed. Large year-to-year changes are normal and are kept.</p>
-    <p><strong>Long-term trend</strong> is the median of each well's rate of change in pre-monsoon depth from 2000 to 2023 (Sen's slope; Sen, 1968, <em>Journal of the American Statistical Association</em> 63:1379–1389), for wells with 10 or more years.</p>
+      <h3 id="rain-imd">IMD categories</h3>
+      <table>
+        <tr><th>Category</th><th>Rain compared with normal</th></tr>
+        <tr><td><span class="sw" style="background:var(--wet-2)"></span>Large excess</td><td>60% or more above</td></tr>
+        <tr><td><span class="sw" style="background:var(--wet-1)"></span>Excess</td><td>20–59% above</td></tr>
+        <tr><td><span class="sw" style="background:var(--neutral)"></span>Normal</td><td>within 19% either way</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-1)"></span>Deficient</td><td>20–59% below</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-3)"></span>Large deficient</td><td>60–99% below</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-4)"></span>No rain</td><td>100% below (no rain at all)</td></tr>
+      </table>
 
-    <h2 id="stress">Groundwater stress</h2>
-    <p>From <a href="https://ingres.iith.ac.in/">IN-GRES</a>, the official Dynamic Ground Water Resources assessment run by CGWB, the state groundwater departments and IIT Hyderabad, used exactly as published. <em>Stage of extraction</em> = annual groundwater extraction ÷ extractable resource. Categories: Safe (up to 70%), Semi-critical, Critical, Over-exploited (above 100%), and Saline (assessed separately). District totals can hide stressed blocks, so each district also shows its worst block and flags districts where any block is Critical or Over-exploited.</p>
-    <p>For past dates, the map shows the most recent assessment available at that date: editions 2019-20 and 2021-22 to 2025-26. Earlier dates have no stress data. The 2016-17 edition is served by IN-GRES but most of its district rows lack a usable category, so it isn't used. Block-level detail ("worst block") is from the 2025-26 edition only.</p>
+      <h3 id="rain-spi">Season SPI: how unusual the season is</h3>
+      <p>The Standardised Precipitation Index (McKee, Doesken & Kleist, 1993) compares this season's total with the district's own past seasons and turns it into a score: 0 is a typical season, negative is drier, positive is wetter. By construction the score follows a standard bell curve, so each value maps to how often a season that dry (or wet) comes round. The card's "about once every N years" is computed this way from the district's SPI.</p>
+      <table>
+        <tr><th>SPI</th><th>Card says</th><th>A season this dry or wet comes about</th></tr>
+        <tr><td>−2.0 or lower</td><td>extremely dry</td><td>less than once in 44 years</td></tr>
+        <tr><td>−1.5 to −2.0</td><td>severely dry</td><td>once in 15–44 years</td></tr>
+        <tr><td>−1.0 to −1.5</td><td>unusually dry</td><td>once in 6–15 years</td></tr>
+        <tr><td>between −1.0 and +1.0</td><td>usual</td><td>most years</td></tr>
+        <tr><td>+1.0 to +1.5</td><td>unusually wet</td><td>once in 6–15 years</td></tr>
+        <tr><td>+1.5 to +2.0</td><td>very wet</td><td>once in 15–44 years</td></tr>
+        <tr><td>+2.0 or higher</td><td>extremely wet</td><td>less than once in 44 years</td></tr>
+      </table>
 
-    <h2 id="drought-index">Drought index</h2>
-    <p>The Combined Drought Index from the <a href="https://indiadroughtmonitor.in/">India Drought Monitor</a> (Water and Climate Lab, IIT Gandhinagar; data files from its <a href="https://github.com/wcl-iitgn/IndianDroughtMonitor">public repository</a>), which combines precipitation, soil moisture and runoff. It is published weekly since July 2021 on a 0.25° grid, and we average it over each district's area. Classes D0 (abnormally dry) to D4 (exceptional) use IDM's own thresholds. This is a <em>detected</em> drought measure, not an official declaration.</p>
+      <h3 id="rain-short">When does rain count as "short"?</h3>
+      <p>The Drought Manual's first trigger is "rainfall deviation <em>or</em> SPI <em>or</em> dry spell" (<a href="https://vedas.sac.gov.in/static/pdf/Drought%20Manual-2020.pdf">Drought Manual 2020</a>, §3.2.1 and §3.3.1). Rain therefore counts as short if <strong>any one</strong> of these holds for the district's current or most recent season:</p>
+      <table>
+        <tr><th>Test</th><th>Rule</th><th>Based on</th></tr>
+        <tr><td>Rainfall deviation</td><td>IMD category <em>Deficient</em> or worse (20% or more below normal)</td><td>IMD's rainfall categories (Drought Manual Table 3.1)</td></tr>
+        <tr><td>SPI</td><td>Season SPI of −1.0 or lower ("moderately dry" in McKee's terms; "unusually dry" on the card)</td><td>McKee, Doesken & Kleist (1993), <em>8th Conference on Applied Climatology</em>; SPI is recommended in the Drought Manual §3.2.1(C)</td></tr>
+        <tr><td>Dry spell</td><td>4 or more consecutive weeks, each with less than half the normal rain for that week</td><td>Drought Manual §3.2.1(B): "consecutive 3–4 weeks… with rainfall less than 50% of the normal in each of the weeks"; "usually 4 weeks"</td></tr>
+      </table>
+      <p>Weeks are IMD's standard meteorological weeks. A week only counts once the season's rain is normally under way (its normal is at least half the season's average week), standing in for the manual's "after the due date for the onset of monsoon". We chose 4 weeks rather than 3 after testing every season since 1971: at 3 weeks the test fired in 41% of all district-seasons, at 4 weeks in 19%.</p>
+      <p>The dry-spell test catches badly timed seasons. Gujarat in 2023 had above-normal rain overall but almost no rain for five weeks in August, so its districts count as rain short.</p>
 
-    <h2 id="history">Looking back</h2>
-    <p>Use the Date menu to see the categories at the end of January, May (mid-summer), August and November of any year since 2000, the times groundwater is measured. Some dates have few or no categories because the source data is missing: May 2020 and May 2021 (no pre-monsoon survey during COVID), August 2012 and January 2016 (survey rounds largely absent from the public data), and 2024 onward (newer wells, short history). For past years, rain comes from the IMD grid. Official IMD district figures are kept from October 2026 onward.</p>
+      <h3 id="rain-season">Seasons and sources</h3>
+      <p><strong>Seasons.</strong> June–September (south-west monsoon) for most districts. For the 99 districts IMD reports under the October–December monsoon (its subdivisions Coastal Andhra Pradesh & Yanam, Rayalaseema, Tamil Nadu–Puducherry–Karaikal, South Interior Karnataka, and Kerala & Mahe, taken from <a href="https://mausam.imd.gov.in/responsive/rainfall_statistics.php">IMD's district rainfall statistics</a>), the season switches on 1 October. Outside a season, the last completed season is shown.</p>
+      <p><strong>Which number.</strong> The headline departure is <strong>IMD's official district figure</strong> ("IMD official"), read daily from <a href="https://mausam.imd.gov.in/responsive/rainfall_statistics.php">IMD's district rainfall statistics</a> (mausam.imd.gov.in). Where IMD doesn't list a district (about 70), we use <strong>IMD's 0.25° gridded daily rainfall</strong> (Pai et al., 2014, <em>Mausam</em> 65(1):1–18; downloaded from <a href="https://imdpune.gov.in/">imdpune.gov.in</a>) averaged over the district's area, labelled "IMD gridded". The grid also provides the dry-spell and SPI tests and all past years. Normals are 1971–2020, the period IMD uses. At the level of IMD's 36 subdivisions, our gridded departures match IMD's published ones to within 2 percentage points (median).</p>
+    </section>
 
-    <h2 id="boundaries">District boundaries</h2>
-    <p>LGD / Survey of India district boundaries (December 2023) from the open <a href="https://github.com/yashveeeeeeer/india-geodata">india-geodata</a> collection (CC0), keyed on official LGD district codes.</p>
+    <section class="card mcard topic-gw" id="groundwater">
+      <header class="card-head"><span class="ico" aria-hidden="true">💧</span><h2>Groundwater level</h2><span class="layer">Map layer: Groundwater level</span></header>
+      <p class="lead">This card compares the water level in the district's wells with their own past readings at the same time of year, and says how much well history stands behind that comparison.</p>
 
-    <h2 id="limits">Limits</h2>
-    <ul>
-      <li>Groundwater is local. A district median can hide very different aquifers and wells.</li>
-      <li>The district map is the December 2023 version. Rajasthan's nine districts abolished in December 2024 are still shown, and districts created since then (e.g. Pandhurna, Maihar, Mauganj, Vav-Tharad) are not.</li>
-      <li>Four island districts (Andaman & Nicobar, Lakshadweep) are outside IMD's gridded rainfall; where IMD lists them, the official figure is used.</li>
-      <li>The Drought Manual's full decision also uses crop, vegetation and soil-moisture evidence and field checks, which this site does not replicate.</li>
-    </ul>
-    <p>Code and processing are open: <a href="https://github.com/Rushikeshay/India_Drought_Tracker">github.com/Rushikeshay/India_Drought_Tracker</a>.</p>
+      <h3 id="gw-levels">Level labels</h3>
+      <p>Each well is compared only with <strong>its own past readings at the same time of year</strong>. Its <strong>percentile</strong> is the share of past years in which water was <em>deeper</em> (lower) than now: 10 means water is deeper now than in 90% of past years, and 0 means it is the deepest on record. The district value is the median across its wells. <strong>20 or less counts as low</strong> for the overall category.</p>
+      <table>
+        <tr><th>Card label</th><th>Percentile</th><th>In words</th></tr>
+        <tr><td><span class="sw" style="background:var(--sev-4)"></span>Very low</td><td>under 10</td><td>lower than in 90% or more of past years</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-3)"></span>Low</td><td>10 to 20</td><td>lower than in 80–90% of past years</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-1)"></span>Below usual</td><td>over 20, under 40</td><td>lower than in 60–80% of past years</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-0)"></span>Usual</td><td>40 to under 60</td><td>around the middle of past years</td></tr>
+        <tr><td><span class="sw" style="background:var(--q-buffered)"></span>Above usual</td><td>60 or more</td><td>higher than in 60% or more of past years</td></tr>
+      </table>
 
-    <h2 id="about">About and contact</h2>
-    <p>This site is built and maintained by Rushikesh Yashwant Jadhav.</p>
-    <p>Questions, corrections and feedback are welcome:</p>
-    <ul>
-      <li>Email: <a href="mailto:rushikesh.y.jadhav@gmail.com">rushikesh.y.jadhav@gmail.com</a></li>
-      <li>Report a wrong figure or suggest a change: <a href="https://github.com/Rushikeshay/India_Drought_Tracker/issues">open an issue on GitHub</a> (a public list; needs a free GitHub account).</li>
-    </ul>
-  </article>
+      <h3 id="gw-confidence">How sure are we?</h3>
+      <table>
+        <tr><th>Card says</th><th>Confidence</th><th>Rule</th></tr>
+        <tr><td><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span> Solid</td><td>Full</td><td>5 or more wells, each with 10 or more years of history for that time of year</td></tr>
+        <tr><td><span class="dots"><i class="on"></i><i class="on"></i><i></i></span> Fair</td><td>Short record</td><td>3 or more wells with 5 or more years</td></tr>
+        <tr><td><span class="dots"><i class="on"></i><i></i><i></i></span> Early signal</td><td>Provisional</td><td>at least 1 well with 2–4 years. Shown in a lighter shade on the map. With so few years, "deepest on record" is easy to reach, so treat it as an early signal.</td></tr>
+        <tr><td><span class="dots"><i></i><i></i><i></i></span> Too new</td><td>Level only</td><td>wells are reporting but have no history yet: depth and change are shown, but no level label or category</td></tr>
+        <tr><td><span class="dots"><i></i><i></i><i></i></span> Too few wells</td><td>Insufficient</td><td>not enough wells or years for any of the above</td></tr>
+      </table>
+      <p>Most automatic wells started in 2023, so many districts are provisional today. Each year adds one more year of history.</p>
+
+      <h3 id="gw-trend">Comparisons and long-term trend</h3>
+      <p><strong>Compared with the 10-year average</strong>: water level against each well's own average for this time of year over the previous 10 years. + means higher than usual, − lower.</p>
+      <p><strong>Long-term trend</strong> is the median of each well's rate of change in pre-monsoon depth from 2000 to 2023 (Sen's slope; Sen, 1968, <em>Journal of the American Statistical Association</em> 63:1379–1389), for wells with 10 or more years.</p>
+
+      <h3 id="gw-source">Source</h3>
+      <p>Well levels come from the <a href="https://cgwb.gov.in/">Central Ground Water Board (CGWB)</a>, downloaded from the <a href="https://nwdp.nwic.gov.in/organization/cgwb">National Water Data Portal</a> (Ministry of Jal Shakti): the "Ground Water Level (Manual – Quarterly)" records from 1994 and the "Ground Water Level (Telemetry – Six Hourly)" records from automatic wells. Manual wells are read four times a year (January, pre-monsoon April–May, August, November); automatic wells every six hours, which we reduce to the same four seasons.</p>
+      <p>Where a new automatic well sits at the same site as an older manual well (within 50 m) and their readings agree (within 1.5 m in at least two shared seasons), the old manual record becomes its history. Wells are assigned to districts by their location, not by the district name in the source file. Physically impossible values (shallower than −5 m or deeper than 150 m) are removed. Large year-to-year changes are normal and are kept.</p>
+    </section>
+
+    <section class="card mcard topic-stress" id="stress">
+      <header class="card-head"><span class="ico" aria-hidden="true">🚰</span><h2>Pumping vs recharge</h2><span class="layer">Map layer: Groundwater stress (IN-GRES)</span></header>
+      <p class="lead">This card shows how much groundwater the district pumps in a year compared with how much rain puts back, from the official IN-GRES assessment, and its most stressed block.</p>
+
+      <h3 id="stress-categories">Categories</h3>
+      <table>
+        <tr><th>Category</th><th>Uses this much of its yearly refill</th></tr>
+        <tr><td><span class="sw" style="background:var(--q-buffered)"></span>Safe</td><td>up to 70%</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-1)"></span>Semi-critical</td><td>over 70%, up to 90%</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-3)"></span>Critical</td><td>over 90%, up to 100%</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-4)"></span>Over-exploited</td><td>over 100%</td></tr>
+        <tr><td><span class="sw" style="background:var(--saline)"></span>Saline</td><td>groundwater too salty to use; assessed separately, no percentage</td></tr>
+      </table>
+      <p>On the map's stress layer, Safe is drawn in a neutral grey so the stressed districts stand out; on the card it is green.</p>
+
+      <h3 id="stress-source">Source</h3>
+      <p>From <a href="https://ingres.iith.ac.in/">IN-GRES</a>, the official Dynamic Ground Water Resources assessment run by CGWB, the state groundwater departments and IIT Hyderabad, used exactly as published. <em>Stage of extraction</em> = annual groundwater extraction ÷ annual extractable resource (the yearly recharge, less the natural outflow left for rivers and springs).</p>
+      <p>For past dates, the map shows the most recent assessment available at that date: editions 2019-20 and 2021-22 to 2025-26. Earlier dates have no stress data. The 2016-17 edition is served by IN-GRES but most of its district rows lack a usable category, so it isn't used. Block-level detail ("most stressed block") is from the 2025-26 edition only.</p>
+    </section>
+
+    <section class="card mcard topic-idm" id="drought-index">
+      <header class="card-head"><span class="ico" aria-hidden="true">🌵</span><h2>Drought index</h2><span class="layer">Map layer: Drought index (IDM)</span></header>
+      <p class="lead">This card shows the India Drought Monitor's weekly drought class for the district, which combines rain, soil moisture and river runoff, and how much of the district is dry.</p>
+
+      <h3 id="idm-classes">Classes D0 to D4</h3>
+      <p>The Combined Drought Index (CDI) is around 0 in a normal week; the lower it goes, the drier the land. The classes use IDM's own thresholds:</p>
+      <table>
+        <tr><th>Class</th><th>Card says</th><th>Index value (CDI)</th></tr>
+        <tr><td><span class="sw" style="background:var(--neutral)"></span>Normal</td><td>No drought signal</td><td>above −0.5</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-0)"></span>D0</td><td>Abnormally dry</td><td>−0.5 to above −0.8</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-1)"></span>D1</td><td>Moderate drought</td><td>−0.8 to above −1.3</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-2)"></span>D2</td><td>Severe drought</td><td>−1.3 to above −1.6</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-3)"></span>D3</td><td>Extreme drought</td><td>−1.6 to above −2.0</td></tr>
+        <tr><td><span class="sw" style="background:var(--sev-4)"></span>D4</td><td>Exceptional drought</td><td>−2.0 or lower</td></tr>
+      </table>
+      <p>D0 is a warning, not yet drought: an area going into or coming out of a dry spell. D1 and worse count as drought.</p>
+
+      <h3 id="idm-source">Source</h3>
+      <p>The Combined Drought Index from the <a href="https://indiadroughtmonitor.in/">India Drought Monitor</a> (Water and Climate Lab, IIT Gandhinagar; data files from its <a href="https://github.com/wcl-iitgn/IndianDroughtMonitor">public repository</a>), which combines precipitation, soil moisture and runoff. It is published weekly since July 2021 on a 0.25° grid, and we average it over each district's area. This is a <em>detected</em> drought measure, not an official declaration.</p>
+    </section>
+
+    <section class="card mcard topic-history" id="history">
+      <header class="card-head"><span class="ico" aria-hidden="true">🗓️</span><h2>Category over time</h2><span class="layer">Date menu and timeline</span></header>
+      <p class="lead">This card shows the district's overall category at every snapshot since 2000, one stripe per date. Lighter stripes are provisional; hatched stripes have no category.</p>
+      <h3>Looking back</h3>
+      <p>Use the Date menu or the timeline to see the categories at the end of January, May (mid-summer), August and November of any year since 2000, the times groundwater is measured. Some dates have few or no categories because the source data is missing: May 2020 and May 2021 (no pre-monsoon survey during COVID), August 2012 and January 2016 (survey rounds largely absent from the public data), and 2024 onward (newer wells, short history). For past years, rain comes from the IMD grid. Official IMD district figures are kept from October 2026 onward.</p>
+    </section>
+
+    <section class="card mcard topic-general" id="boundaries">
+      <header class="card-head"><span class="ico" aria-hidden="true">🗺️</span><h2>District boundaries</h2></header>
+      <p>LGD / Survey of India district boundaries (December 2023) from the open <a href="https://github.com/yashveeeeeeer/india-geodata">india-geodata</a> collection (CC0), keyed on official LGD district codes. The LGD code is shown at the bottom of each district panel.</p>
+    </section>
+
+    <section class="card mcard topic-general" id="limits">
+      <header class="card-head"><span class="ico" aria-hidden="true">⚠️</span><h2>Limits</h2></header>
+      <ul>
+        <li>Groundwater is local. A district median can hide very different aquifers and wells.</li>
+        <li>The district map is the December 2023 version. Rajasthan's nine districts abolished in December 2024 are still shown, and districts created since then (e.g. Pandhurna, Maihar, Mauganj, Vav-Tharad) are not.</li>
+        <li>Four island districts (Andaman & Nicobar, Lakshadweep) are outside IMD's gridded rainfall; where IMD lists them, the official figure is used.</li>
+        <li>The Drought Manual's full decision also uses crop, vegetation and soil-moisture evidence and field checks, which this site does not replicate.</li>
+      </ul>
+      <p>Code and processing are open: <a href="https://github.com/Rushikeshay/India_Drought_Tracker">github.com/Rushikeshay/India_Drought_Tracker</a>.</p>
+    </section>
+
+    <section class="card mcard topic-general" id="about">
+      <header class="card-head"><span class="ico" aria-hidden="true">👋</span><h2>About and contact</h2></header>
+      <p class="lead">Built and maintained by <strong>Rushikesh Yashwant Jadhav</strong>.</p>
+      <p>India's drought declarations look mainly at rainfall, while many districts run short of groundwater in years when the rain looks normal. This site puts both signals side by side, for every district, so that "hidden drought" becomes visible.</p>
+      <h3>How it is built</h3>
+      <ul>
+        <li>Every figure comes from public government and research data: IMD, CGWB via the National Water Data Portal, IN-GRES and the India Drought Monitor.</li>
+        <li>The data refreshes automatically every day. The dates at the top of the map say how fresh each source is.</li>
+        <li>All code and processing are open on GitHub, so every number can be traced back to its source.</li>
+      </ul>
+      <h3>Get in touch</h3>
+      <p>Questions, corrections and feedback are welcome.</p>
+      <div class="contact">
+        <a class="cbtn" href="mailto:rushikesh.y.jadhav@gmail.com">✉️ Email</a>
+        <a class="cbtn" href="https://www.linkedin.com/in/rushikesh-jadhav-mpp/">💼 LinkedIn</a>
+        <a class="cbtn" href="https://github.com/Rushikeshay">🐙 GitHub</a>
+        <a class="cbtn" href="https://github.com/Rushikeshay/India_Drought_Tracker">📦 Source code</a>
+        <a class="cbtn" href="https://github.com/Rushikeshay/India_Drought_Tracker/issues">🐞 Report a wrong figure</a>
+      </div>
+      <p class="fh">Reporting a figure opens a public list of issues on GitHub and needs a free GitHub account. Email works too.</p>
+      <h3>Reusing this work</h3>
+      <p>The site's code is free to reuse under the <a href="https://github.com/Rushikeshay/India_Drought_Tracker/blob/main/LICENSE">MIT License</a>. The data belongs to its original publishers (IMD, CGWB, IN-GRES and the India Drought Monitor at IIT Gandhinagar) and follows their terms; please credit them, and this site, if you use the figures.</p>
+    </section>
+  </main>
   <footer class="site-foot">Not an official drought declaration.</footer>
 </body>
 </html>

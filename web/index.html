@@ -19,18 +19,17 @@
   <header class="site-head">
     <div class="brand">
       <h1 data-i18n="site_title">India Drought & Groundwater Watch</h1>
-      <p data-i18n="tagline"></p>
       <p class="gap" data-i18n="tagline_gap"></p>
     </div>
-    <nav class="view-tabs" aria-label="Views">
+    <nav class="site-nav" aria-label="Site">
       <button id="nav-map" aria-pressed="true" data-i18n="nav_map">Map</button>
       <button id="nav-table" aria-pressed="false" data-i18n="nav_table">Table</button>
-    </nav>
-    <nav class="site-nav">
       <a href="methods.html" data-i18n="nav_methods">Methods</a>
-      <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      <button id="theme" class="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
     </nav>
   </header>
+
+  <div class="fresh" id="asof" aria-live="polite"></div>
 
   <div class="controls" id="controls" role="search">
     <label><span data-i18n="ctl_layer">Show</span>
@@ -52,7 +51,6 @@
       <input id="search" list="district-list" autocomplete="off">
       <datalist id="district-list"></datalist>
     </label>
-    <div class="asof" id="asof"></div>
     <details class="col-help" id="ctl-help"></details>
   </div>
 

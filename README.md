@@ -36,3 +36,7 @@ cd web && python -m http.server 8765             # then open http://localhost:87
 ## Contact
 
 Built and maintained by Rushikesh Yashwant Jadhav. To report a wrong figure or suggest a change, [open an issue](https://github.com/Rushikeshay/India_Drought_Tracker/issues) or email rushikesh.y.jadhav@gmail.com.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The data belongs to its original publishers (IMD, CGWB, IN-GRES, India Drought Monitor) and stays under their terms.

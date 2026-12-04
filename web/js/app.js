@@ -166,7 +166,7 @@ function stateBorders(features) {
 function drawMap() {
   const svg = d3.select("#map");
   const W = 900, H = 1000;
-  svg.attr("viewBox", `0 0 ${W} ${H}`);
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("preserveAspectRatio", "xMidYMid meet");
   const defs = svg.append("defs");
   const pat = defs.append("pattern").attr("id", "nodata").attr("patternUnits", "userSpaceOnUse")
     .attr("width", 6).attr("height", 6).attr("patternTransform", "rotate(45)");
@@ -276,16 +276,172 @@ function drawLegend() {
 }
 
 // ---------------- selection + panel ----------------
-function select(lgd) {
+// Default district on first load: Beed (Marathwada, Maharashtra), one of the districts most often in drought.
+const DEFAULT_LGD = 470;
+function select(lgd, scroll = true) {
   st.selected = lgd;
   $("#search").value = names[lgd] ? `${names[lgd].n}, ${names[lgd].s}` : "";
   recolor();
   renderPanel();
-  if (window.matchMedia("(max-width: 900px)").matches) $("#panel").scrollIntoView({ behavior: "smooth" });
+  if (scroll && window.matchMedia("(max-width: 900px)").matches) $("#panel").scrollIntoView({ behavior: "smooth" });
 }
 
-function reasonText(reasons, r) {
-  return (reasons || []).map((k) => t("reason_" + k, { n: r.dry_spell_weeks })).join("; ");
+const has = (x) => x !== null && x !== undefined && !Number.isNaN(x);
+const MINUS = "−";
+const num = (x, d = 0) => fmt(x, d).replace("-", MINUS);
+const snum = (x, d = 0) => signed(x, d).replace("-", MINUS);
+function fmtDate(iso) {
+  if (!iso) return "";
+  const dt = new Date(iso + "T00:00:00");
+  return Number.isNaN(+dt) ? iso : dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+// standard normal CDF (Abramowitz & Stegun 7.1.26); SPI is a standard normal score by construction
+function normCdf(z) {
+  const x = Math.abs(z) / Math.SQRT2, k = 1 / (1 + 0.3275911 * x);
+  const erf = 1 - ((((1.061405429 * k - 1.453152027) * k + 1.421413741) * k - 0.284496736) * k + 0.254829592) * k * Math.exp(-x * x);
+  return z >= 0 ? (1 + erf) / 2 : (1 - erf) / 2;
+}
+function spiClass(s) {
+  return s <= -2 ? "extreme_dry" : s <= -1.5 ? "severe_dry" : s <= -1 ? "moderate_dry"
+    : s < 1 ? "usual" : s < 1.5 ? "moderate_wet" : s < 2 ? "severe_wet" : "extreme_wet";
+}
+function spiHint(s) {
+  if (s <= -1) return t("rc_spi_hint_dry", { n: Math.round(1 / normCdf(s)) });
+  if (s >= 1) return t("rc_spi_hint_wet", { n: Math.round(1 / (1 - normCdf(s))) });
+  return t("rc_spi_hint_usual");
+}
+const GW_LVL = (p) => (p < 10 ? 0 : p <= 20 ? 1 : p < 40 ? 2 : p < 60 ? 3 : 4);
+const GW_LVL_VAR = ["--sev-4", "--sev-3", "--sev-1", "--sev-0", "--q-buffered"];
+const CONF = { full: 3, short: 2, provisional: 1, level_only: 0, insufficient: 0 };
+
+// small building blocks
+const pill = (label, color) => `<span class="pill" style="--c:${color}"><i></i>${esc(label)}</span>`;
+const fact = (label, value, hint = "", flag = false) => `<li class="fact">
+  <div class="fact-row"><span class="fk">${esc(label)}${flag ? ` <span class="flag">${esc(t("counts_short"))}</span>` : ""}</span><span class="fv">${value}</span></div>
+  ${hint ? `<p class="fh">${esc(hint)}</p>` : ""}</li>`;
+const mlink = (anchor) => `<a class="mlink" href="methods.html${anchor}">${esc(t("method_link"))}</a>`;
+const more = (inner, anchor) => `<details class="more"><summary>${esc(t("more_detail"))}</summary>${inner}${anchor ? mlink(anchor) : ""}</details>`;
+function card(topic, icon, title, pillHtml, body) {
+  const on = st.layer === topic ? " is-layer" : "";
+  return `<article class="card topic-${topic}${on}">
+    <header class="card-head"><span class="ico" aria-hidden="true">${icon}</span><h3>${esc(title)}</h3>${pillHtml}</header>${body}</article>`;
+}
+// a horizontal track with coloured zones, a marker and labelled ticks; positions in data units
+function gauge({ max, value, zones, ticks, ends }) {
+  const pc = (x) => Math.max(0, Math.min(100, (x / max) * 100));
+  return `<div class="gauge" aria-hidden="true">
+    <div class="track">${zones.map(([a, b, c]) => `<span style="left:${pc(a)}%;width:${pc(b) - pc(a)}%;background:${c}"></span>`).join("")}
+      <b class="marker" style="left:${pc(value)}%"></b></div>
+    <div class="ticks">${(ticks || []).map(([x, l]) => `<span style="left:${pc(x)}%">${esc(l)}</span>`).join("")}</div>
+    ${ends ? `<div class="ends"><span>${esc(ends[0])}</span><span>${esc(ends[1])}</span></div>` : ""}</div>`;
+}
+
+function verdictHtml(r) {
+  const q = r.quadrant;
+  const c = q ? v(QUAD_VAR[q]) : "var(--axis)";
+  return `<div class="verdict${st.layer === "quadrant" ? " is-layer" : ""}" style="--c:${c}">
+    <span class="vk">${esc(t("pv_overall"))}</span>
+    <div class="vt"><i style="opacity:${r.provisional ? 0.5 : 1}"></i>${esc(t(q ? "q_" + q : "q_none"))}</div>
+    <p>${esc(t("pv_" + (q || "none")))}${!q && r.why ? " (" + esc(t("why_" + r.why)) + ")" : ""}</p>
+    ${r.provisional ? `<p class="vnote">${esc(t("pv_provisional"))}</p>` : ""}
+    <a class="mlink" href="methods.html#categories">${esc(t("pv_link"))}</a></div>`;
+}
+
+function rainCard(rain) {
+  const title = t("rc_title");
+  if (!rain.category) return card("rain", "🌧️", title, "", `<p class="empty">${esc(t("no_data"))}: ${esc(t("why_no_rain_data"))}</p>${mlink("#rain")}`);
+  const reasons = new Set(rain.short_reasons || []);
+  const dep = rain.departure_pct;
+  const ratio = has(dep) ? Math.max(0, 100 + dep) : null;
+  const color = v(RAIN_VAR[rain.category] || "--neutral");
+  const soFar = st.snapshot === "now" && rain.end && rain.end >= status.as_of.rain;
+  const season = rain.season ? t(soFar ? "rc_season_so_far" : "rc_season", { season: t("season_" + rain.season), start: fmtDate(rain.start), end: fmtDate(rain.end) }) : "";
+  const max = Math.max(200, Math.ceil((ratio || 0) / 50) * 50);
+  const body = `
+    ${has(ratio) ? `<p class="headline">${esc(t("rc_headline", { r: num(ratio) }))}</p>
+      <p class="sub">${esc(t("rc_sub_dep", { d: num(Math.abs(dep)), dir: t(dep >= 0 ? "above" : "below") }))}${season ? " · " + esc(season) : ""}</p>
+      ${gauge({ max, value: ratio, zones: [[0, ratio, color]], ticks: [[100, t("rc_normal")]], ends: ["0%", max + "%"] })}`
+      : season ? `<p class="sub">${esc(season)}</p>` : ""}
+    <ul class="facts">
+      ${fact(t("rc_imd"), esc(t("rain_cat_" + rain.category)), t("rc_imd_hint", { range: t("imd_range_" + rain.category) }), reasons.has("deviation"))}
+      ${has(rain.spi_season) ? fact(t("rc_spi"), `${num(rain.spi_season, 2)} · ${esc(t("spi_" + spiClass(rain.spi_season)))}`, spiHint(rain.spi_season), reasons.has("spi")) : ""}
+      ${has(rain.dry_spell_weeks) ? fact(t("rc_dry"), esc(t("weeks", { n: rain.dry_spell_weeks })), t("rc_dry_hint"), reasons.has("dry_spell")) : ""}
+    </ul>
+    ${more(rain.source ? `<ul class="facts">${fact(t("src_label"), esc(t("src_short_" + rain.source)), t("rc_src_hint"))}</ul>` : "", "#rain")}`;
+  return card("rain", "🌧️", title, pill(t("rain_cat_" + rain.category), color), body);
+}
+
+function gwCard(gw) {
+  const p = gw.percentile;
+  const cmp = ["full", "short", "provisional"].includes(gw.tier) && has(p);
+  const when = st.snapshot === "now" ? status.as_of.groundwater_cycle : snapLabel(st.snapshot);
+  const lvl = cmp ? GW_LVL(p) : null;
+  const pillHtml = cmp ? pill(t("gc_lvl_" + lvl), v(GW_LVL_VAR[lvl])) : pill(t("gc_lvl_none"), "var(--axis)");
+  const headline = !cmp ? t("gc_no_cmp") : p <= 0 ? t("gc_record_low") : p >= 100 ? t("gc_record_high")
+    : p < 50 ? t("gc_lower", { n: num(100 - p) }) : t("gc_higher", { n: num(p) });
+  const ly = gw.change_vs_last_year_m;
+  const tier = gw.tier || "insufficient";
+  const conf = CONF[tier] ?? 0;
+  const wells = has(gw.n_live) ? t(gw.n_live === 1 ? "gc_wells_1" : "gc_wells_n", { n: gw.n_live }) : "";
+  const body = `
+    <p class="headline">${esc(headline)}</p>
+    <p class="sub">${esc(t("gc_sub", { when }))}</p>
+    ${cmp ? gauge({ max: 100, value: p, zones: [[0, 20, "color-mix(in srgb, var(--sev-3) 40%, transparent)"]],
+      ticks: [[10, t("gc_gauge_zone")]], ends: [t("gc_gauge_low"), t("gc_gauge_high")] }) : ""}
+    <ul class="facts">
+      ${has(ly) ? fact(t("gc_ly"), `<span class="${ly < 0 ? "down" : "up"}">${ly < 0 ? "▼" : "▲"} ${esc(t(ly < 0 ? "gc_ly_down" : "gc_ly_up", { v: num(Math.abs(ly), 2) }))}</span>`, t("gc_ly_hint")) : ""}
+      ${has(gw.median_depth_m) ? fact(t("gc_depth"), esc(t("gc_depth_val", { v: num(gw.median_depth_m, 1) })), t("gc_depth_hint")) : ""}
+      ${fact(t("gc_conf"), `<span class="dots" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= conf ? "on" : ""}"></i>`).join("")}</span> ${esc(t("gc_conf_" + tier))}`,
+        [wells, t("tier_" + tier)].filter(Boolean).join(" · "))}
+    </ul>
+    ${more(`<ul class="facts">
+      ${cmp ? fact(t("gw_percentile"), num(p), t("gc_pct_hint", { p: num(p), d: num(100 - p) })) : ""}
+      ${has(gw.vs_decadal_mean_m) ? fact(t("gc_10y"), `${snum(gw.vs_decadal_mean_m, 2)} ${t("m")}`, t("gc_10y_hint")) : ""}
+      <li class="fact" id="gw-trend"></li></ul>
+      <div class="chart" id="gw-chart"></div>`, "#groundwater")}`;
+  return card("gw", "💧", t("gc_title"), pillHtml, body);
+}
+
+const STRESS_ZONES = [[0, 70, "var(--q-buffered)"], [70, 90, "var(--sev-1)"], [90, 100, "var(--sev-3)"], [100, 1000, "var(--sev-4)"]];
+const STRESS_PILL = { "Safe": "--q-buffered", "Semi-critical": "--sev-1", "Critical": "--sev-3", "Over-exploited": "--sev-4", "Saline": "--saline" };
+function stressCard(s) {
+  const title = t("sc_title");
+  if (s.status === "no_edition") return card("stress", "🚰", title, "", `<p class="empty">${esc(t("stress_unavailable"))}</p>${mlink("#stress")}`);
+  if (s.status === "not_in_ingres" || !s.status) return card("stress", "🚰", title, "", `<p class="empty">${esc(t("stress_not_in"))}</p>${mlink("#stress")}`);
+  const color = STRESS_PILL[s.category] ? v(STRESS_PILL[s.category]) : "var(--axis)";
+  const ed = s.edition ? "IN-GRES " + s.edition.replace(/^(\d{4})-\d{2}(\d{2})$/, "$1-$2") : "";
+  const stage = s.stage_pct >= 0 ? s.stage_pct : null;  // IN-GRES writes -100000 for saline units
+  const max = Math.max(150, has(stage) ? Math.ceil(stage / 25) * 25 : 0);
+  const w = s.worst_unit;
+  const body = `
+    ${has(stage) ? `<p class="headline">${esc(t("sc_headline", { v: num(stage) }))}</p>
+      <p class="sub">${esc(t("sc_sub", { ed }))}</p>
+      ${gauge({ max, value: stage, zones: STRESS_ZONES, ticks: [[70, "70%"], [100, "100%"]], ends: [t("stress_Safe"), t("stress_Over-exploited")] })}`
+      : s.category === "Saline" ? `<p class="sub">${esc(t("sc_saline"))}</p>` : ""}
+    ${w ? `<ul class="facts">
+      ${fact(t("sc_worst"), esc(t("sc_worst_val", { name: w.name, v: num(w.stage_pct), cat: t("stress_" + w.category) })), s.hidden_stress ? t("stress_hidden") : t("sc_worst_hint"))}
+    </ul>` : s.hidden_stress ? `<p class="fh">${esc(t("stress_hidden"))}</p>` : ""}
+    ${more(`<ul class="facts">
+      ${has(stage) ? fact(t("stress_stage"), `${num(stage, 1)}%`, t("sc_stage_hint")) : ""}
+      ${ed ? fact(t("stress_edition"), esc(ed), t("sc_ed_hint")) : ""}</ul>`, "#stress")}`;
+  return card("stress", "🚰", title, pill(s.category ? t("stress_" + s.category) : t("sc_none_val"), color), body);
+}
+
+const IDM_SCALE = ["none", "d0", "d1", "d2", "d3", "d4"];
+function idmCard(idm) {
+  const title = t("ic_title");
+  if (!idm.class_of_mean) return card("idm", "🌵", title, "", `<p class="empty">${esc(t("no_data"))}: ${esc(st.snapshot !== "now" && st.snapshot < "2021-07-14" ? t("idm_unavailable") : t("why_idm_none"))}</p>${mlink("#drought-index")}`);
+  const c = idm.class_of_mean;
+  const when = st.snapshot === "now" ? t("fresh_idm_val", { date: fmtDate(status.as_of.idm_week) }) : snapLabel(st.snapshot);
+  const body = `
+    <p class="headline">${esc(t("ic_head_" + c))}${c !== "none" ? ` <span class="muted">(${c.toUpperCase()})</span>` : ""}</p>
+    <p class="sub">${esc(t("ic_sub", { when }))}</p>
+    <div class="scale">${IDM_SCALE.map((k) => `<span class="${k === c ? "on" : ""}" style="--c:${v(IDM_VAR[k])}" title="${esc(t("idm_" + k))}">${k === "none" ? esc(t("ic_scale_none")) : k.toUpperCase()}</span>`).join("")}</div>
+    <ul class="facts">
+      ${has(idm.pct_in_drought_d0plus) ? fact(t("ic_area"), esc(t("ic_area_val", { v: num(idm.pct_in_drought_d0plus) }))) : ""}
+    </ul>
+    ${more(`<ul class="facts">${has(idm.cdi_mean) ? fact(t("ic_cdi"), num(idm.cdi_mean, 2), t("ic_cdi_hint")) : ""}</ul><div class="chart" id="idm-chart"></div>`, "#drought-index")}`;
+  return card("idm", "🌵", title, pill(t("ic_head_" + c), v(IDM_VAR[c])), body);
 }
 
 async function renderPanel() {
@@ -294,75 +450,33 @@ async function renderPanel() {
   if (!st.selected) { P.innerHTML = `<p class="empty">${esc(t("panel_hint"))}</p>`; return; }
   const lgd = st.selected;
   const r = record(lgd) || {};
-  const nm = names[lgd];
-  const q = r.quadrant;
-  const chip = q
-    ? `<span class="chip"><span class="dot" style="background:${v(QUAD_VAR[q])};opacity:${r.provisional ? 0.5 : 1}"></span>${esc(t("q_" + q))}</span>
-       ${r.provisional ? `<span class="badge">${esc(t("panel_provisional"))}</span>` : ""}
-       <p class="explain">${esc(t("q_" + q + "_desc"))}</p>`
-    : `<span class="chip"><span class="dot" style="background:var(--axis)"></span>${esc(t("q_none"))}</span>
-       ${r.why ? `<p class="explain">${esc(t("why_" + r.why))}</p>` : ""}`;
-
-  const rain = r.rain || {};
-  const rainHtml = rain.category ? `
-    <dl class="kv">
-      ${rain.season ? `<dt>${esc(t("season_" + rain.season))}</dt><dd>${esc(rain.start || "")} – ${esc(rain.end || "")}</dd>` : ""}
-      <dt>${esc(t("rain_departure"))}</dt><dd>${signed(rain.departure_pct)}%</dd>
-      <dt>${esc(t("rain_category"))}</dt><dd>${esc(t("rain_cat_" + rain.category))}</dd>
-      <dt>${esc(t("rain_dry_spell"))}</dt><dd>${rain.dry_spell_weeks === null || rain.dry_spell_weeks === undefined ? "–" : esc(t("weeks", { n: rain.dry_spell_weeks }))}</dd>
-      <dt>${esc(t("rain_spi"))}</dt><dd>${fmt(rain.spi_season, 2)}</dd>
-      <dt>${esc(t("rain_source"))}</dt><dd>${esc(t("src_" + rain.source))}</dd>
-    </dl>
-    ${rain.short_reasons && rain.short_reasons.length ? `<p class="explain">${esc(t("rain_reasons"))}: ${esc(reasonText(rain.short_reasons, rain))}.</p>` : ""}`
-    : `<p class="empty">${esc(t("no_data"))}: ${esc(t("why_no_rain_data"))}</p>`;
-
-  const gw = r.gw || {};
-  const gwHtml = `
-    <dl class="kv">
-      <dt>${esc(t("gw_tier"))}</dt><dd>${esc(t("tier_" + (gw.tier || "insufficient")))}</dd>
-      ${gw.percentile !== null && gw.percentile !== undefined ? `<dt>${esc(t("gw_percentile"))}</dt><dd>${fmt(gw.percentile)}</dd>` : ""}
-      ${gw.median_depth_m !== undefined && gw.median_depth_m !== null ? `<dt>${esc(t("gw_depth"))}</dt><dd>${fmt(gw.median_depth_m, 1)} ${t("m")}</dd>` : ""}
-      ${gw.change_vs_last_year_m !== undefined && gw.change_vs_last_year_m !== null ? `<dt>${esc(t("gw_vs_ly"))}</dt><dd>${signed(gw.change_vs_last_year_m, 2)} ${t("m")} (${t(gw.change_vs_last_year_m >= 0 ? "rose" : "fell")})</dd>` : ""}
-      ${gw.vs_decadal_mean_m !== undefined && gw.vs_decadal_mean_m !== null ? `<dt>${esc(t("gw_vs_10y"))}</dt><dd>${signed(gw.vs_decadal_mean_m, 2)} ${t("m")}</dd>` : ""}
-      ${gw.n_live !== undefined ? `<dt>${esc(t("gw_wells"))}</dt><dd>${fmt(gw.n_live)}</dd>` : ""}
-      <dt>${esc(t("gw_trend"))}</dt><dd id="gw-trend">…</dd>
-    </dl>
-    ${gw.percentile !== null && gw.percentile !== undefined ? `<p class="explain">${esc(t("gw_percentile_explain", { p: fmt(gw.percentile), d: fmt(100 - gw.percentile) }))}</p>` : ""}
-    <div class="chart" id="gw-chart"></div>`;
-
-  const s = r.stress || {};
-  const stressHtml = s.status === "no_edition" ? `<p class="empty">${esc(t("stress_unavailable"))}</p>`
-    : s.status === "not_in_ingres" || !s.status ? `<p class="empty">${esc(t("stress_not_in"))}</p>` : `
-    <dl class="kv">
-      <dt>${esc(t("stress_edition"))}</dt><dd>IN-GRES ${esc(s.edition || "")}</dd>
-      <dt>${esc(t("stress_category"))}</dt><dd>${esc(s.category ? t("stress_" + s.category) : t("stress_none"))}</dd>
-      <dt>${esc(t("stress_stage"))}</dt><dd>${fmt(s.stage_pct, 1)}%</dd>
-      ${s.worst_unit ? `<dt>${esc(t("stress_worst"))}</dt><dd>${esc(s.worst_unit.name)}: ${esc(t("stress_" + s.worst_unit.category))} (${fmt(s.worst_unit.stage_pct, 1)}%)</dd>` : ""}
-    </dl>
-    ${s.hidden_stress ? `<p class="explain">${esc(t("stress_hidden"))}</p>` : ""}`;
-
   const idm = r.idm || {};
-  const idmHtml = !idm.class_of_mean ? `<p class="empty">${esc(t("no_data"))}: ${esc(st.snapshot !== "now" && st.snapshot < "2021-07-14" ? t("idm_unavailable") : t("why_idm_none"))}</p>` : `
-    <dl class="kv"><dt>${esc(t("idm_class"))}</dt><dd>${esc(t("idm_" + idm.class_of_mean))}</dd></dl>
-    <div class="chart" id="idm-chart"></div>`;
+  const nm = names[lgd];
+  const when = st.snapshot === "now" ? t("pv_latest") : snapLabel(st.snapshot);
 
   P.innerHTML = `
-    <h2>${esc(nm?.n || lgd)}</h2>
-    <p class="sub">${esc(nm?.s || "")} · LGD ${lgd}${st.snapshot !== "now" ? " · " + esc(snapLabel(st.snapshot)) : ""}</p>
+    <div class="pane-head">
+      <h2>${esc(nm?.n || lgd)}</h2>
+      <p class="sub">${esc(nm?.s || "")} · ${esc(t("pv_showing", { when }))}</p>
+    </div>
     ${panelNotice(lgd, r)}
-    <section><h3>${esc(t("panel_category"))}</h3>${chip}</section>
-    <section><h3>${esc(t("panel_rain"))}</h3>${rainHtml}</section>
-    <section><h3>${esc(t("panel_gw"))}</h3>${gwHtml}</section>
-    <section><h3>${esc(t("panel_stress"))}</h3>${stressHtml}</section>
-    <section><h3>${esc(t("panel_idm"))}</h3>${idmHtml}</section>
-    <section><h3>${esc(t("panel_history"))}</h3><div id="timeline">${esc(t("loading"))}</div></section>`;
+    ${verdictHtml(r)}
+    ${rainCard(r.rain || {})}
+    ${gwCard(r.gw || {})}
+    ${stressCard(r.stress || {})}
+    ${idmCard(idm)}
+    ${card("history", "🗓️", t("hc_title"), "", `<div id="timeline">${esc(t("loading"))}</div><p class="fh">${esc(t("hc_hint"))}</p>${mlink("#history")}`)}
+    <p class="pane-foot">LGD ${lgd} · <a href="methods.html">${esc(t("more_in_methods"))}</a></p>`;
 
   // lazy extras
   loadGwHistory().then((h) => {
     const d = h.districts[lgd] || {};
-    $("#gw-trend") && ($("#gw-trend").textContent = d.trend_pre_m_per_yr === undefined ? "–" :
-      t("gw_trend_val", { v: fmt(Math.abs(d.trend_pre_m_per_yr), 2), dir: t(d.trend_pre_m_per_yr > 0 ? "falling" : "rising"), n: d.trend_wells, s: fmt(d.share_wells_falling * 100) }));
-    if (d.PRE || d.NOV) gwChart($("#gw-chart"), d);
+    const el = $("#gw-trend");
+    if (el && d.trend_pre_m_per_yr !== undefined) {
+      el.outerHTML = fact(t("gc_trend"), esc(t("gc_trend_val", { v: num(Math.abs(d.trend_pre_m_per_yr), 2), dir: t(d.trend_pre_m_per_yr > 0 ? "gc_trend_falling" : "gc_trend_rising") })),
+        t("gc_trend_hint", { n: d.trend_wells, s: num(d.share_wells_falling * 100) }));
+    } else if (el) el.remove();
+    if ((d.PRE || d.NOV) && $("#gw-chart")) gwChart($("#gw-chart"), d);
   });
   if (idm.class_of_mean && st.snapshot === "now") loadIdm().then((x) => {
     const d = x.districts[lgd];
@@ -504,7 +618,7 @@ function tableRows(snap = st.snapshot) {
       gw_pct: gw.percentile ?? null, gw_tier: gw.tier ? t("tier_" + gw.tier) : "",
       gw_depth: gw.median_depth_m ?? null, gw_ly: gw.change_vs_last_year_m ?? null, gw_10y: gw.vs_decadal_mean_m ?? null,
       gw_wells: gw.n_live ?? null,
-      stress: s.category ? t("stress_" + s.category) : "", stress_stage: s.stage_pct ?? null,
+      stress: s.category ? t("stress_" + s.category) : "", stress_stage: s.stage_pct >= 0 ? s.stage_pct : null,
       stress_ed: s.category || (s.stage_pct ?? null) !== null ? s.edition || "" : "",
       idm: idm.class_of_mean ? t("idm_" + idm.class_of_mean) : "",
       idm_cdi: idm.cdi_mean ?? null, idm_area: idm.pct_in_drought_d0plus ?? null,
@@ -614,6 +728,7 @@ function setView(view) {
   $("#nav-map").setAttribute("aria-pressed", view === "map");
   $("#nav-table").setAttribute("aria-pressed", view === "table");
   $("#controls").classList.toggle("for-table", view === "table");
+  fitChrome();
   // the search box filters rows in the table, and names the selected district on the map
   $("#search").value = view === "table" ? st.q : names[st.selected] ? `${names[st.selected].n}, ${names[st.selected].s}` : "";
   st.moved = null;
@@ -621,17 +736,37 @@ function setView(view) {
 }
 
 // ---------------- controls ----------------
+// The data-dates banner: what the reader is looking at, and how fresh each source is.
 function asofLine() {
+  const el = $("#asof");
+  el.classList.toggle("is-past", st.snapshot !== "now");
+  const chip = (icon, label, val) => `<span class="fchip"><span aria-hidden="true">${icon}</span>${esc(label)}: <b>${esc(val)}</b></span>`;
   if (st.snapshot === "now") {
     const a = status.as_of;
-    $("#asof").textContent = t("asof_line", { rain: a.rain, gw: a.groundwater_cycle, idm: a.idm_week });
+    const ed = (String(a.stress_edition).match(/^(\d{4})-\d{2}(\d{2})/) || []).slice(1).join("-") || "2025-26";
+    el.innerHTML = `<span class="flabel">${esc(t("fresh_latest"))}</span>
+      ${chip("🌧️", t("fresh_rain"), t("fresh_rain_val", { date: fmtDate(a.rain) }))}
+      ${chip("💧", t("fresh_gw"), t("fresh_gw_val", { cycle: a.groundwater_cycle }))}
+      ${chip("🌵", t("fresh_idm"), t("fresh_idm_val", { date: fmtDate(a.idm_week) }))}
+      ${chip("🚰", t("fresh_stress"), t("fresh_stress_val", { ed }))}`;
   } else {
     const sn = cache.snaps[st.snapshot];
     const fi = sn.fields.indexOf("stress_edition");
     const ed = Object.values(sn.districts).map((r) => r[fi]).find(Boolean);
-    $("#asof").textContent = t("snapshot_note", { date: snapLabel(st.snapshot), edition: ed ? "IN-GRES " + ed : t("stress_none_for_date") });
+    el.innerHTML = `<span class="flabel">🕰️ ${esc(t("fresh_snapshot"))}: <b>${esc(snapLabel(st.snapshot))}</b></span>
+      <span class="fsrc">${esc(t("fresh_snap_src", { edition: ed ? "IN-GRES " + String(ed).replace(/^(\d{4})-\d{2}(\d{2})$/, "$1-$2") : t("stress_none_for_date") }))}</span>
+      <button class="fback" type="button">${esc(t("fresh_back"))}</button>`;
+    el.querySelector(".fback").onclick = () => { stopPlay(); st.moved = null; setSnapshot("now"); };
   }
+  fitChrome();
 }
+// The map and panel fill the screen below the header, banner and controls, whatever their height.
+function fitChrome() {
+  if ($("#map-view").hidden) return;
+  const top = $("#map-view").getBoundingClientRect().top + window.scrollY;
+  document.documentElement.style.setProperty("--chrome", Math.round(top) + "px");
+}
+window.addEventListener("resize", () => { if (st.view === "map") fitChrome(); });
 async function loadSnap(d) {
   if (d !== "now" && !cache.snaps[d]) cache.snaps[d] = await json(`${DATA}history/s_${d}.json`);
 }
@@ -793,6 +928,6 @@ async function main() {
   drawMap();
   if (location.hash === "#table") setView("table");
   const want = new URLSearchParams(location.search).get("d");
-  if (want && names[want]) select(+want); else renderPanel();
+  select(want && names[want] ? +want : names[DEFAULT_LGD] ? DEFAULT_LGD : null, !!want);
 }
 main().catch((e) => { document.body.insertAdjacentHTML("beforeend", `<p style="padding:16px;color:#d03b3b">Failed to load: ${esc(e.message)}</p>`); });
