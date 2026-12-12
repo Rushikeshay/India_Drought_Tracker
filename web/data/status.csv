@@ -23,7 +23,7 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 515,Spsr Nellore,Andhra Pradesh,buffered,True,,Deficient,-47,IMD,deviation,,2.0,provisional,33.0,-1.44,Safe,32.35,True,d2
 754,Sri Sathya Sai,Andhra Pradesh,buffered,False,,Deficient,-56,IMD,deviation,,3.0,short,49.0,-1.1,Safe,56.36,True,d1
 519,Srikakulam,Andhra Pradesh,,False,gw_insufficient,Large Excess,81,IMD,,,2.0,insufficient,,,Safe,33.7,True,none
-752,Tirupati,Andhra Pradesh,double_drought,True,,Deficient,-34,IMD,deviation,,2.0,provisional,0.0,-3.08,Safe,36.24,True,d2
+752,Tirupati,Andhra Pradesh,double_drought,True,,Deficient,-35,IMD,deviation,,2.0,provisional,0.0,-3.08,Safe,36.24,True,d2
 520,Visakhapatanam,Andhra Pradesh,fine,True,,Excess,23,IMD,,,2.0,provisional,50.0,0.25,Safe,46.16,False,none
 521,Vizianagaram,Andhra Pradesh,fine,True,,Large Excess,70,IMD,,,2.0,provisional,33.0,-0.22,Safe,29.07,False,none
 523,West Godavari,Andhra Pradesh,fine,True,,Large Excess,72,IMD,,,2.0,provisional,50.0,-1.51,Safe,10.29,False,none
@@ -322,15 +322,15 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 554,Alappuzha,Kerala,hidden_drought,True,,Normal,-19,IMD,,,2.0,provisional,0.0,-0.15,Safe,37.56,False,d0
 555,Ernakulam,Kerala,buffered,True,,Deficient,-23,IMD,deviation,,2.0,provisional,67.0,0.14,Safe,42.84,False,none
 556,Idukki,Kerala,double_drought,True,,Deficient,-37,IMD,deviation,,2.0,provisional,0.0,-0.38,Safe,49.38,False,d0
-557,Kannur,Kerala,buffered,True,,Deficient,-20,IMD,"deviation,dry_spell",,4.0,provisional,67.0,-0.72,Safe,45.47,False,d1
+557,Kannur,Kerala,buffered,True,,Deficient,-21,IMD,"deviation,dry_spell",,4.0,provisional,67.0,-0.72,Safe,45.47,False,d1
 558,Kasaragod,Kerala,buffered,True,,Deficient,-31,IMD,deviation,,1.0,provisional,33.0,-0.43,Safe,69.33,False,d1
 559,Kollam,Kerala,double_drought,True,,Deficient,-38,IMD,deviation,,2.0,provisional,0.0,-0.5,Safe,47.27,False,d0
 560,Kottayam,Kerala,double_drought,True,,Deficient,-29,IMD,deviation,,2.0,provisional,0.0,-0.07,Safe,32.6,False,d0
 561,Kozhikode,Kerala,buffered,True,,Deficient,-21,IMD,deviation,,2.0,provisional,67.0,0.17,Safe,57.84,False,none
 562,Malappuram,Kerala,buffered,True,,Deficient,-36,IMD,deviation,,2.0,provisional,67.0,0.05,Safe,68.25,False,none
-563,Palakkad,Kerala,double_drought,True,,Normal,-19,IMD,dry_spell,,4.0,provisional,0.0,-1.02,Safe,55.23,True,none
+563,Palakkad,Kerala,double_drought,True,,Deficient,-20,IMD,"deviation,dry_spell",,4.0,provisional,0.0,-1.02,Safe,55.23,True,none
 564,Pathanamthitta,Kerala,hidden_drought,True,,Normal,-19,IMD,,,2.0,provisional,0.0,-0.13,Safe,31.23,False,d0
-565,Thiruvananthapuram,Kerala,hidden_drought,True,,Normal,-16,IMD,,,2.0,provisional,0.0,-0.71,Safe,62.87,False,d1
+565,Thiruvananthapuram,Kerala,hidden_drought,True,,Normal,-17,IMD,,,2.0,provisional,0.0,-0.71,Safe,62.87,False,d1
 566,Thrissur,Kerala,double_drought,True,,Deficient,-35,IMD,"deviation,dry_spell",,4.0,provisional,8.0,-0.39,Safe,57.03,False,d1
 567,Wayanad,Kerala,hidden_drought,True,,Normal,4,IMD,,,2.0,provisional,0.0,-0.64,Safe,24.69,False,none
 6,Kargil,Ladakh,,False,gw_insufficient,Large Excess,90,IMD,"spi,dry_spell",-1.12,6.0,insufficient,,,Safe,36.1,False,d1
@@ -509,9 +509,9 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 371,Sambalpur,Odisha,,False,gw_insufficient,Excess,29,IMD,,1.33,2.0,insufficient,,,Safe,36.02,False,none
 372,Sonepur,Odisha,,False,gw_insufficient,Excess,45,IMD,,1.14,2.0,insufficient,,,Safe,52.32,False,none
 373,Sundargarh,Odisha,,False,gw_insufficient,Excess,21,IMD,,1.47,2.0,insufficient,,,Safe,45.9,False,none
-598,Karaikal,Puducherry,double_drought,True,,Deficient,-25,IMD,deviation,,3.0,provisional,12.0,-2.16,Safe,50.37,False,d0
+598,Karaikal,Puducherry,double_drought,True,,Deficient,-26,IMD,deviation,,3.0,provisional,12.0,-2.16,Safe,50.37,False,d0
 599,Mahe,Puducherry,,False,gw_insufficient,Large Deficient,-82,IMD,deviation,,2.0,insufficient,,,,,,
-600,Pondicherry,Puducherry,double_drought,True,,Deficient,-55,IMD,"deviation,dry_spell",,6.0,provisional,0.0,-1.48,Semi-critical,87.05,False,d0
+600,Pondicherry,Puducherry,double_drought,True,,Deficient,-56,IMD,"deviation,dry_spell",,6.0,provisional,0.0,-1.48,Semi-critical,87.05,False,d0
 601,Yanam,Puducherry,,False,gw_insufficient,Normal,12,IMD,,,2.0,insufficient,,,,,,none
 27,Amritsar,Punjab,,False,gw_insufficient,Normal,-19,IMD,,-0.25,3.0,insufficient,,,Over-exploited,148.78,False,none
 605,Barnala,Punjab,,False,gw_insufficient,Large Deficient,-63,IMD,deviation,-0.75,2.0,insufficient,,,Over-exploited,215.64,False,none
@@ -592,43 +592,43 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 227,Namchi,Sikkim,,False,gw_insufficient,Normal,16,IMD,,-0.24,1.0,insufficient,,,Safe,6.72,False,none
 741,Pakyong,Sikkim,,False,gw_insufficient,Normal,-17,gridded,,-0.94,1.0,insufficient,,,Safe,4.88,False,d1
 742,Soreng,Sikkim,,False,gw_insufficient,Normal,-1,gridded,,-0.0,1.0,insufficient,,,Safe,7.89,False,none
-610,Ariyalur,Tamil Nadu,buffered,True,,Deficient,-52,IMD,"deviation,dry_spell",,6.0,provisional,33.0,-0.97,Safe,53.3,False,d1
-730,Chengalpattu,Tamil Nadu,buffered,True,,Deficient,-59,IMD,"deviation,dry_spell",,6.0,provisional,25.0,-0.87,Safe,65.14,False,d3
+610,Ariyalur,Tamil Nadu,buffered,True,,Deficient,-53,IMD,"deviation,dry_spell",,6.0,provisional,33.0,-0.97,Safe,53.3,False,d1
+730,Chengalpattu,Tamil Nadu,buffered,True,,Large Deficient,-60,IMD,"deviation,dry_spell",,6.0,provisional,25.0,-0.87,Safe,65.14,False,d3
 568,Chennai,Tamil Nadu,buffered,True,,Deficient,-42,IMD,deviation,,2.0,provisional,33.0,-0.24,Over-exploited,120.62,False,d0
-569,Coimbatore,Tamil Nadu,fine,False,,Excess,25,IMD,,,2.0,full,83.0,0.0,Critical,98.23,False,d0
-570,Cuddalore,Tamil Nadu,double_drought,False,,Deficient,-50,IMD,"deviation,dry_spell",,6.0,short,12.0,-3.33,Safe,56.91,True,d1
+569,Coimbatore,Tamil Nadu,fine,False,,Excess,24,IMD,,,2.0,full,83.0,0.0,Critical,98.23,False,d0
+570,Cuddalore,Tamil Nadu,double_drought,False,,Deficient,-51,IMD,"deviation,dry_spell",,6.0,short,12.0,-3.33,Safe,56.91,True,d1
 571,Dharmapuri,Tamil Nadu,fine,True,,Normal,-18,IMD,,,1.0,provisional,50.0,-1.52,Semi-critical,86.77,True,none
-572,Dindigul,Tamil Nadu,buffered,False,,Normal,-4,IMD,dry_spell,,4.0,short,61.0,-1.5,Over-exploited,115.68,False,d0
+572,Dindigul,Tamil Nadu,buffered,False,,Normal,-5,IMD,dry_spell,,4.0,short,61.0,-1.5,Over-exploited,115.68,False,d0
 573,Erode,Tamil Nadu,fine,False,,Normal,16,IMD,,,2.0,short,35.0,-1.28,Semi-critical,75.85,True,d0
-729,Kallakurichi,Tamil Nadu,hidden_drought,False,,Normal,-10,IMD,,,2.0,full,5.0,-0.98,Semi-critical,80.11,True,d1
-574,Kanchipuram,Tamil Nadu,double_drought,True,,Deficient,-53,IMD,deviation,,2.0,provisional,12.0,-0.95,Safe,46.43,False,d1
+729,Kallakurichi,Tamil Nadu,hidden_drought,False,,Normal,-11,IMD,,,2.0,full,5.0,-0.98,Semi-critical,80.11,True,d1
+574,Kanchipuram,Tamil Nadu,double_drought,True,,Deficient,-54,IMD,deviation,,2.0,provisional,12.0,-0.95,Safe,46.43,False,d1
 575,Kanniyakumari,Tamil Nadu,hidden_drought,True,,Normal,-5,IMD,,,2.0,provisional,6.0,-0.36,Safe,14.11,False,none
-576,Karur,Tamil Nadu,buffered,True,,Normal,-19,IMD,dry_spell,,4.0,provisional,33.0,-0.25,Critical,99.64,False,d1
+576,Karur,Tamil Nadu,buffered,True,,Deficient,-20,IMD,"deviation,dry_spell",,4.0,provisional,33.0,-0.25,Critical,99.64,False,d1
 577,Krishnagiri,Tamil Nadu,fine,False,,Normal,-15,IMD,,,1.0,full,40.0,-1.77,Critical,97.13,False,none
 578,Madurai,Tamil Nadu,buffered,False,,Deficient,-33,IMD,"deviation,dry_spell",,4.0,short,53.0,-1.36,Safe,64.75,True,d1
 735,Mayiladuthurai,Tamil Nadu,double_drought,True,,Deficient,-50,IMD,"deviation,dry_spell",,4.0,provisional,0.0,-0.63,Over-exploited,114.11,False,d1
 579,Nagapattinam,Tamil Nadu,double_drought,True,,Deficient,-42,IMD,"deviation,dry_spell",,4.0,provisional,17.0,-2.77,Saline,-100000.0,False,d0
 580,Namakkal,Tamil Nadu,fine,True,,Normal,4,IMD,,,3.0,provisional,33.0,-0.28,Over-exploited,121.7,False,d0
 581,Perambalur,Tamil Nadu,buffered,True,,Normal,-16,IMD,dry_spell,,4.0,provisional,35.0,-3.68,Over-exploited,114.65,False,d0
-582,Pudukkottai,Tamil Nadu,double_drought,True,,Deficient,-45,IMD,"deviation,dry_spell",,5.0,provisional,5.0,-2.57,Safe,49.03,False,d1
-583,Ramanathapuram,Tamil Nadu,hidden_drought,True,,Normal,-2,IMD,,,2.0,provisional,0.0,-2.02,Safe,13.2,False,d0
-731,Ranipet,Tamil Nadu,buffered,True,,Deficient,-23,IMD,"deviation,dry_spell",,4.0,provisional,42.0,-3.36,Semi-critical,82.55,True,d1
-584,Salem,Tamil Nadu,buffered,False,,Deficient,-22,IMD,deviation,,1.0,full,64.0,-0.76,Over-exploited,150.56,False,d1
-585,Sivaganga,Tamil Nadu,buffered,True,,Deficient,-33,IMD,deviation,,2.0,provisional,33.0,0.04,Safe,26.05,False,d1
-733,Tenkasi,Tamil Nadu,fine,False,,Normal,-10,IMD,,,2.0,short,25.0,-1.43,Semi-critical,77.44,True,d0
+582,Pudukkottai,Tamil Nadu,double_drought,True,,Deficient,-46,IMD,"deviation,dry_spell",,5.0,provisional,5.0,-2.57,Safe,49.03,False,d1
+583,Ramanathapuram,Tamil Nadu,hidden_drought,True,,Normal,-4,IMD,,,2.0,provisional,0.0,-2.02,Safe,13.2,False,d0
+731,Ranipet,Tamil Nadu,buffered,True,,Deficient,-24,IMD,"deviation,dry_spell",,4.0,provisional,42.0,-3.36,Semi-critical,82.55,True,d1
+584,Salem,Tamil Nadu,buffered,False,,Deficient,-23,IMD,deviation,,1.0,full,64.0,-0.76,Over-exploited,150.56,False,d1
+585,Sivaganga,Tamil Nadu,buffered,True,,Deficient,-34,IMD,deviation,,2.0,provisional,33.0,0.04,Safe,26.05,False,d1
+733,Tenkasi,Tamil Nadu,fine,False,,Normal,-11,IMD,,,2.0,short,25.0,-1.43,Semi-critical,77.44,True,d0
 586,Thanjavur,Tamil Nadu,double_drought,True,,Large Deficient,-61,IMD,"deviation,dry_spell",,6.0,provisional,0.0,-7.76,Over-exploited,102.09,False,d2
 587,The Nilgiris,Tamil Nadu,buffered,True,,Normal,5,IMD,dry_spell,,4.0,provisional,50.0,1.4,Safe,9.52,False,none
 588,Theni,Tamil Nadu,buffered,True,,Deficient,-27,IMD,deviation,,2.0,provisional,29.0,-0.98,Semi-critical,75.28,True,d0
 589,Thiruvallur,Tamil Nadu,buffered,True,,Deficient,-34,IMD,deviation,,2.0,provisional,29.0,-1.93,Safe,57.03,False,d1
 590,Thiruvarur,Tamil Nadu,buffered,True,,Deficient,-53,IMD,"deviation,dry_spell",,6.0,provisional,33.0,-6.57,Safe,54.77,True,d1
-591,Tiruchirappalli,Tamil Nadu,double_drought,False,,Deficient,-22,IMD,"deviation,dry_spell",,4.0,short,17.0,-0.4,Semi-critical,75.04,True,d0
-592,Tirunelveli,Tamil Nadu,fine,False,,Normal,18,IMD,,,2.0,full,41.0,0.67,Safe,39.96,True,none
+591,Tiruchirappalli,Tamil Nadu,double_drought,False,,Deficient,-23,IMD,"deviation,dry_spell",,4.0,short,17.0,-0.4,Semi-critical,75.04,True,d0
+592,Tirunelveli,Tamil Nadu,fine,False,,Normal,17,IMD,,,2.0,full,41.0,0.67,Safe,39.96,True,none
 732,Tirupathur,Tamil Nadu,fine,True,,Normal,-10,IMD,,,1.0,provisional,48.0,-7.26,Over-exploited,140.64,False,none
-634,Tiruppur,Tamil Nadu,fine,False,,Normal,-2,IMD,,,2.0,full,74.0,-0.65,Semi-critical,85.5,True,none
-593,Tiruvannamalai,Tamil Nadu,fine,True,,Normal,-7,IMD,,,2.0,provisional,33.0,-0.94,Semi-critical,84.1,True,d1
-594,Tuticorin,Tamil Nadu,fine,False,,Normal,-16,IMD,,,2.0,full,45.0,-0.22,Safe,28.21,False,none
-595,Vellore,Tamil Nadu,fine,False,,Normal,-17,IMD,,,2.0,short,52.0,-1.8,Over-exploited,117.3,False,d1
-596,Villupuram,Tamil Nadu,double_drought,True,,Deficient,-39,IMD,deviation,,3.0,provisional,0.0,-1.52,Semi-critical,89.67,True,d1
+634,Tiruppur,Tamil Nadu,fine,False,,Normal,-3,IMD,,,2.0,full,74.0,-0.65,Semi-critical,85.5,True,none
+593,Tiruvannamalai,Tamil Nadu,fine,True,,Normal,-8,IMD,,,2.0,provisional,33.0,-0.94,Semi-critical,84.1,True,d1
+594,Tuticorin,Tamil Nadu,fine,False,,Normal,-17,IMD,,,2.0,full,45.0,-0.22,Safe,28.21,False,none
+595,Vellore,Tamil Nadu,fine,False,,Normal,-18,IMD,,,2.0,short,52.0,-1.8,Over-exploited,117.3,False,d1
+596,Villupuram,Tamil Nadu,double_drought,True,,Deficient,-40,IMD,deviation,,3.0,provisional,0.0,-1.52,Semi-critical,89.67,True,d1
 597,Virudhunagar,Tamil Nadu,buffered,False,,Deficient,-22,IMD,deviation,,2.0,short,41.0,-1.36,Safe,59.64,True,d0
 501,Adilabad,Telangana,double_drought,True,,Deficient,-27,IMD,"deviation,dry_spell",-0.91,5.0,provisional,0.0,-2.63,Safe,37.57,True,d1
 690,Bhadradri Kothagudem,Telangana,double_drought,True,,Deficient,-21,IMD,deviation,-0.69,3.0,provisional,0.0,-2.31,Safe,32.04,False,none
