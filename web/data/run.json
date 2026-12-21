@@ -1,18 +1,19 @@
 {
- "run_at_utc":"2026-12-20 17:34",
+ "run_at_utc":"2026-12-21 21:18",
  "publish":true,
  "steps":{
   "rain_official":{
-   "ok":true,
-   "seconds":10
+   "ok":false,
+   "error":"HTTPError: 403 Client Error: Forbidden for url: https://mausam.imd.gov.in/Rainfall/DISTRICT_RAINFALL_DISTRIBUTION_COUNTRY_INDIA_cd.pdf",
+   "seconds":2
   },
   "rain":{
    "ok":true,
-   "seconds":34
+   "seconds":46
   },
   "groundwater":{
    "ok":true,
-   "seconds":159
+   "seconds":146
   },
   "idm":{
    "ok":true,
@@ -24,7 +25,7 @@
   },
   "history":{
    "ok":true,
-   "seconds":287
+   "seconds":205
   },
   "check":{
    "ok":true,
