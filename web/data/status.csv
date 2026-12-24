@@ -30,8 +30,8 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 504,Y.S.R.,Andhra Pradesh,double_drought,False,,Large Deficient,-71,IMD,deviation,,3.0,short,20.0,-3.07,Safe,42.51,False,d2
 628,Anjaw,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-89,IMD,"deviation,spi,dry_spell",-1.3,12.0,insufficient,,,Hilly area,,False,d0
 229,Changlang,Arunachal Pradesh,,False,gw_insufficient,Deficient,-24,IMD,"deviation,spi,dry_spell",-1.55,4.0,insufficient,,,Safe,0.9,False,d0
-230,Dibang Valley,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-65,gridded,"deviation,spi,dry_spell",-1.03,8.0,insufficient,,,Hilly area,,False,d2
-231,East Kameng,Arunachal Pradesh,,False,gw_insufficient,Normal,15,IMD,,-0.88,1.0,insufficient,,,Safe,0.69,False,d1
+230,Dibang Valley,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-65,gridded,"deviation,spi,dry_spell",-1.03,8.0,insufficient,,,Hilly area,,False,d1
+231,East Kameng,Arunachal Pradesh,,False,gw_insufficient,Normal,15,IMD,,-0.88,1.0,insufficient,,,Safe,0.69,False,d2
 232,East Siang,Arunachal Pradesh,,False,gw_insufficient,Deficient,-35,IMD,"deviation,spi",-1.69,3.0,insufficient,,,Safe,0.25,False,d1
 766,Itanagar capital complex,Arunachal Pradesh,,False,gw_insufficient,Deficient,-22,gridded,"deviation,spi",-1.4,3.0,insufficient,,,,,,none
 718,Kamle,Arunachal Pradesh,,False,gw_insufficient,Deficient,-40,gridded,"deviation,spi,dry_spell",-2.02,4.0,insufficient,,,,,,d4
@@ -43,7 +43,7 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 235,Lower Dibang Valley,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-66,gridded,"deviation,spi,dry_spell",-2.42,8.0,insufficient,,,Safe,0.32,False,d3
 719,Lower Siang,Arunachal Pradesh,,False,gw_insufficient,Deficient,-24,gridded,"deviation,spi",-1.31,2.0,insufficient,,,,,,none
 236,Lower Subansiri,Arunachal Pradesh,,False,gw_insufficient,Deficient,-44,IMD,"deviation,spi",-1.38,3.0,insufficient,,,Safe,0.9,False,d4
-678,Namsai,Arunachal Pradesh,double_drought,True,,Deficient,-44,gridded,"deviation,spi",-1.94,3.0,provisional,0.0,-0.15,,,,d3
+678,Namsai,Arunachal Pradesh,double_drought,True,,Deficient,-44,gridded,"deviation,spi",-1.94,3.0,provisional,0.0,-0.15,,,,d2
 723,Pakke Kessang,Arunachal Pradesh,,False,gw_insufficient,Normal,-14,gridded,,-0.56,1.0,insufficient,,,,,,d1
 237,Papum Pare,Arunachal Pradesh,double_drought,True,,Deficient,-22,IMD,"deviation,spi",-1.4,3.0,provisional,0.0,-0.09,Safe,2.0,False,none
 725,Shi Yomi,Arunachal Pradesh,,False,gw_insufficient,Deficient,-25,gridded,deviation,-0.56,2.0,insufficient,,,,,,none
@@ -51,56 +51,56 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 238,Tawang,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-65,IMD,"deviation,spi,dry_spell",-1.35,4.0,insufficient,,,Hilly area,,False,d1
 239,Tirap,Arunachal Pradesh,,False,gw_insufficient,Normal,-4,IMD,,0.29,2.0,insufficient,,,Safe,0.72,False,none
 240,Upper Siang,Arunachal Pradesh,,False,gw_insufficient,Deficient,-33,IMD,deviation,-0.26,1.0,insufficient,,,Hilly area,,False,none
-241,Upper Subansiri,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-63,IMD,"deviation,spi,dry_spell",-2.84,8.0,insufficient,,,Safe,0.88,False,d2
+241,Upper Subansiri,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-63,IMD,"deviation,spi,dry_spell",-2.84,8.0,insufficient,,,Safe,0.88,False,d1
 242,West Kameng,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-69,IMD,deviation,-0.76,3.0,insufficient,,,Safe,0.44,False,d0
-243,West Siang,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-69,IMD,"deviation,spi,dry_spell",-1.66,4.0,insufficient,,,Safe,0.14,False,d0
+243,West Siang,Arunachal Pradesh,,False,gw_insufficient,Large Deficient,-69,IMD,"deviation,spi,dry_spell",-1.66,4.0,insufficient,,,Safe,0.14,False,none
 739,Bajali,Assam,double_drought,True,,Deficient,-50,IMD,"deviation,spi",-1.93,2.0,provisional,0.0,-1.46,,,,d1
-616,Baksa,Assam,double_drought,True,,Deficient,-25,IMD,"deviation,spi",-1.78,2.0,provisional,0.0,-0.57,Safe,3.3,False,d0
+616,Baksa,Assam,double_drought,True,,Deficient,-25,IMD,"deviation,spi",-1.78,2.0,provisional,0.0,-0.57,Safe,3.3,False,d1
 280,Barpeta,Assam,,False,gw_insufficient,Deficient,-40,IMD,"deviation,spi",-1.51,2.0,insufficient,,,Safe,28.25,False,d0
 705,Biswanath,Assam,double_drought,True,,Normal,-18,gridded,spi,-1.06,1.0,provisional,0.0,-0.31,,,,d1
 281,Bongaigaon,Assam,,False,gw_insufficient,Deficient,-59,IMD,"deviation,spi",-1.34,3.0,insufficient,,,Safe,20.89,False,d1
-282,Cachar,Assam,,False,gw_insufficient,Normal,-11,IMD,,-0.8,1.0,insufficient,,,Safe,3.79,False,d0
+282,Cachar,Assam,,False,gw_insufficient,Normal,-11,IMD,,-0.8,1.0,insufficient,,,Safe,3.79,False,d1
 708,Charaideo,Assam,,False,gw_insufficient,Normal,18,IMD,,0.22,1.0,insufficient,,,,,,none
 612,Chirang,Assam,,False,gw_insufficient,Deficient,-44,IMD,"deviation,spi",-2.11,3.0,insufficient,,,Safe,2.06,False,d2
 283,Darrang,Assam,buffered,True,,Deficient,-46,IMD,"deviation,spi",-1.24,2.0,provisional,25.0,-0.17,Safe,18.72,False,d0
-284,Dhemaji,Assam,buffered,True,,Normal,-2,IMD,spi,-1.3,1.0,provisional,100.0,3.25,Safe,2.17,False,d0
-285,Dhubri,Assam,double_drought,True,,Deficient,-39,IMD,"deviation,spi",-1.5,2.0,provisional,0.0,-0.78,Safe,25.17,False,d1
+284,Dhemaji,Assam,buffered,True,,Normal,-2,IMD,spi,-1.3,1.0,provisional,100.0,3.25,Safe,2.17,False,none
+285,Dhubri,Assam,double_drought,True,,Deficient,-39,IMD,"deviation,spi",-1.5,2.0,provisional,0.0,-0.78,Safe,25.17,False,d2
 286,Dibrugarh,Assam,,False,gw_insufficient,Deficient,-26,IMD,deviation,-0.6,2.0,insufficient,,,Safe,4.18,False,none
-299,Dima Hasao,Assam,,False,gw_insufficient,Deficient,-45,IMD,deviation,0.02,3.0,insufficient,,,Safe,0.8,False,none
+299,Dima Hasao,Assam,,False,gw_insufficient,Deficient,-45,IMD,deviation,0.02,3.0,insufficient,,,Safe,0.8,False,d0
 287,Goalpara,Assam,buffered,True,,Deficient,-50,IMD,"deviation,spi",-1.36,2.0,provisional,25.0,-0.13,Safe,14.83,False,d0
 288,Golaghat,Assam,,False,gw_insufficient,Normal,-15,IMD,,0.98,0.0,insufficient,,,Safe,5.82,False,none
-289,Hailakandi,Assam,hidden_drought,True,,Normal,-11,IMD,,-0.01,1.0,provisional,0.0,-0.48,Safe,5.97,False,none
+289,Hailakandi,Assam,hidden_drought,True,,Normal,-11,IMD,,-0.01,1.0,provisional,0.0,-0.48,Safe,5.97,False,d0
 709,Hojai,Assam,,False,gw_insufficient,Deficient,-42,IMD,"deviation,spi",-1.05,3.0,insufficient,,,,,,d1
 290,Jorhat,Assam,double_drought,True,,Deficient,-36,IMD,deviation,-0.5,1.0,provisional,0.0,-0.23,Safe,6.61,False,d0
-291,Kamrup,Assam,double_drought,True,,Deficient,-49,IMD,deviation,0.2,1.0,provisional,17.0,-0.25,Safe,10.26,False,none
+291,Kamrup,Assam,double_drought,True,,Deficient,-49,IMD,deviation,0.2,1.0,provisional,17.0,-0.25,Safe,10.26,False,d0
 618,Kamrup Metro,Assam,buffered,True,,Deficient,-23,IMD,"deviation,spi",-1.01,2.0,provisional,50.0,-0.42,Safe,25.15,False,d1
-292,Karbi Anglong,Assam,,False,gw_insufficient,Deficient,-21,IMD,"deviation,spi",-1.14,2.0,insufficient,,,Safe,1.99,False,d0
-293,Karimganj,Assam,,False,gw_insufficient,Deficient,-27,IMD,deviation,-0.34,1.0,insufficient,,,Safe,5.29,False,none
+292,Karbi Anglong,Assam,,False,gw_insufficient,Deficient,-21,IMD,"deviation,spi",-1.14,2.0,insufficient,,,Safe,1.99,False,d1
+293,Karimganj,Assam,,False,gw_insufficient,Deficient,-27,IMD,deviation,-0.34,1.0,insufficient,,,Safe,5.29,False,d0
 294,Kokrajhar,Assam,,False,gw_insufficient,Normal,-14,IMD,spi,-1.48,1.0,insufficient,,,Safe,2.62,False,d1
 295,Lakhimpur,Assam,hidden_drought,True,,Normal,7,IMD,,-0.31,1.0,provisional,0.0,-0.51,Safe,7.99,False,none
-706,Majuli,Assam,,False,gw_insufficient,Deficient,-25,IMD,"deviation,spi",-1.65,1.0,insufficient,,,,,,d1
+706,Majuli,Assam,,False,gw_insufficient,Deficient,-25,IMD,"deviation,spi",-1.65,1.0,insufficient,,,,,,d0
 296,Marigaon,Assam,double_drought,True,,Deficient,-41,IMD,deviation,-0.26,1.0,provisional,17.0,-0.42,Safe,24.95,False,none
-297,Nagaon,Assam,double_drought,True,,Deficient,-41,IMD,deviation,-0.05,1.0,provisional,0.0,-0.25,Safe,13.31,False,none
+297,Nagaon,Assam,double_drought,True,,Deficient,-41,IMD,deviation,-0.05,1.0,provisional,0.0,-0.25,Safe,13.31,False,d0
 298,Nalbari,Assam,,False,gw_insufficient,Large Deficient,-61,IMD,"deviation,spi",-1.36,2.0,insufficient,,,Safe,10.75,False,d1
 300,Sivasagar,Assam,buffered,True,,Deficient,-27,IMD,deviation,-0.46,1.0,provisional,100.0,1.2,Safe,8.69,False,none
-301,Sonitpur,Assam,,False,gw_insufficient,Normal,-5,IMD,,-0.55,1.0,insufficient,,,Safe,7.82,False,d0
-707,South Salmara Mancachar,Assam,,False,gw_insufficient,Deficient,-26,gridded,"deviation,dry_spell",-0.85,4.0,insufficient,,,,,,d1
+301,Sonitpur,Assam,,False,gw_insufficient,Normal,-5,IMD,,-0.55,1.0,insufficient,,,Safe,7.82,False,d1
+707,South Salmara Mancachar,Assam,,False,gw_insufficient,Deficient,-26,gridded,"deviation,dry_spell",-0.85,4.0,insufficient,,,,,,d2
 756,Tamulpur,Assam,double_drought,True,,Normal,-15,IMD,"spi,dry_spell",-1.18,4.0,provisional,0.0,-0.22,,,,d1
 302,Tinsukia,Assam,,False,gw_insufficient,Normal,-12,IMD,spi,-1.2,1.0,insufficient,,,Safe,5.93,False,d1
 617,Udalguri,Assam,double_drought,True,,Large Deficient,-60,IMD,"deviation,spi",-1.32,2.0,provisional,0.0,-0.49,Safe,3.55,False,d1
-710,West Karbi Anglong,Assam,,False,gw_insufficient,Normal,0,IMD,,-0.9,2.0,insufficient,,,,,,none
+710,West Karbi Anglong,Assam,,False,gw_insufficient,Normal,0,IMD,,-0.9,2.0,insufficient,,,,,,d0
 188,Araria,Bihar,,False,gw_insufficient,Deficient,-35,IMD,"deviation,spi",-1.51,3.0,insufficient,,,Safe,23.13,False,d1
 611,Arwal,Bihar,,False,gw_insufficient,Deficient,-22,IMD,"deviation,spi,dry_spell",-2.02,5.0,insufficient,,,Safe,48.32,False,none
 189,Aurangabad,Bihar,fine,True,,Normal,4,IMD,,-0.41,2.0,provisional,100.0,1.19,Safe,32.79,False,none
-190,Banka,Bihar,,False,gw_insufficient,Deficient,-24,IMD,"deviation,spi,dry_spell",-1.02,4.0,insufficient,,,Safe,42.7,False,none
+190,Banka,Bihar,,False,gw_insufficient,Deficient,-24,IMD,"deviation,spi,dry_spell",-1.02,4.0,insufficient,,,Safe,42.7,False,d0
 191,Begusarai,Bihar,buffered,True,,Deficient,-32,IMD,deviation,0.59,2.0,provisional,50.0,-0.26,Safe,66.99,False,none
-192,Bhagalpur,Bihar,buffered,True,,Deficient,-47,IMD,"deviation,spi",-1.59,3.0,provisional,50.0,-0.56,Safe,41.07,False,none
+192,Bhagalpur,Bihar,buffered,True,,Deficient,-47,IMD,"deviation,spi",-1.59,3.0,provisional,50.0,-0.56,Safe,41.07,False,d0
 193,Bhojpur,Bihar,,False,gw_insufficient,Deficient,-33,IMD,"deviation,spi",-1.22,3.0,insufficient,,,Safe,51.51,False,none
 194,Buxar,Bihar,buffered,True,,Normal,-5,IMD,dry_spell,-0.24,4.0,provisional,50.0,-0.12,Safe,48.15,False,none
 195,Darbhanga,Bihar,,False,gw_insufficient,Deficient,-44,IMD,deviation,-0.74,2.0,insufficient,,,Safe,57.11,False,none
 196,Gaya,Bihar,,False,gw_insufficient,Deficient,-20,IMD,"deviation,spi",-1.11,2.0,insufficient,,,Safe,55.7,False,none
 197,Gopalganj,Bihar,,False,gw_insufficient,Deficient,-36,IMD,deviation,-0.86,2.0,insufficient,,,Safe,54.51,False,none
-198,Jamui,Bihar,double_drought,True,,Deficient,-38,IMD,"deviation,spi,dry_spell",-1.82,5.0,provisional,0.0,-0.24,Safe,42.17,False,none
+198,Jamui,Bihar,double_drought,True,,Deficient,-38,IMD,"deviation,spi,dry_spell",-1.82,5.0,provisional,0.0,-0.24,Safe,42.17,False,d0
 199,Jehanabad,Bihar,,False,gw_insufficient,Deficient,-53,IMD,"deviation,spi",-1.51,2.0,insufficient,,,Semi-critical,77.18,True,none
 200,Kaimur (Bhabua),Bihar,,False,gw_level_only,Deficient,-38,IMD,deviation,-0.7,2.0,level_only,,-0.38,Safe,43.34,False,none
 201,Katihar,Bihar,buffered,True,,Deficient,-36,IMD,"deviation,spi",-1.51,3.0,provisional,50.0,-0.03,Safe,43.07,False,d1
@@ -110,7 +110,7 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 205,Madhepura,Bihar,,False,gw_insufficient,Deficient,-31,IMD,deviation,-0.66,2.0,insufficient,,,Safe,36.34,False,none
 206,Madhubani,Bihar,,False,gw_insufficient,Deficient,-35,IMD,"deviation,spi",-1.01,3.0,insufficient,,,Safe,46.31,False,d0
 207,Munger,Bihar,,False,gw_insufficient,Deficient,-24,IMD,"deviation,dry_spell",-0.52,4.0,insufficient,,,Safe,39.84,False,none
-208,Muzaffarpur,Bihar,,False,gw_insufficient,Deficient,-43,IMD,"deviation,spi",-1.35,2.0,insufficient,,,Safe,64.82,True,none
+208,Muzaffarpur,Bihar,,False,gw_insufficient,Deficient,-43,IMD,"deviation,spi",-1.35,2.0,insufficient,,,Safe,64.82,True,d0
 209,Nalanda,Bihar,,False,gw_insufficient,Deficient,-32,IMD,deviation,-0.97,2.0,insufficient,,,Semi-critical,75.73,True,none
 210,Nawada,Bihar,,False,gw_insufficient,Deficient,-20,IMD,"deviation,spi",-1.43,3.0,insufficient,,,Safe,47.76,True,none
 211,Pashchim Champaran,Bihar,,False,gw_insufficient,Deficient,-31,IMD,deviation,-0.77,2.0,insufficient,,,Safe,29.23,False,none
@@ -122,7 +122,7 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 217,Samastipur,Bihar,,False,gw_insufficient,Deficient,-41,IMD,"deviation,spi",-1.23,2.0,insufficient,,,Safe,67.45,True,none
 218,Saran,Bihar,,False,gw_insufficient,Deficient,-42,IMD,"deviation,spi",-1.25,2.0,insufficient,,,Safe,45.52,False,d0
 219,Sheikhpura,Bihar,,False,gw_insufficient,Deficient,-29,IMD,deviation,-0.15,2.0,insufficient,,,Safe,53.18,True,none
-220,Sheohar,Bihar,,False,gw_insufficient,Deficient,-54,IMD,"deviation,spi,dry_spell",-1.27,4.0,insufficient,,,Safe,59.88,False,d1
+220,Sheohar,Bihar,,False,gw_insufficient,Deficient,-54,IMD,"deviation,spi,dry_spell",-1.27,4.0,insufficient,,,Safe,59.88,False,d0
 221,Sitamarhi,Bihar,,False,gw_insufficient,Deficient,-49,IMD,"deviation,spi",-1.8,2.0,insufficient,,,Safe,46.14,False,d0
 222,Siwan,Bihar,,False,gw_insufficient,Normal,-4,IMD,,-0.81,1.0,insufficient,,,Safe,52.9,False,none
 223,Supaul,Bihar,,False,gw_insufficient,Deficient,-25,IMD,deviation,-0.82,3.0,insufficient,,,Safe,33.36,False,d1
@@ -163,10 +163,10 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 389,Surguja,Chhattisgarh,buffered,True,,Deficient,-41,IMD,"deviation,spi",-1.21,3.0,provisional,50.0,-0.34,Safe,45.89,False,none
 465,Dadra And Nagar Haveli,"Dadra,Nagar Haveli,Daman and Diu",,False,gw_insufficient,Excess,38,IMD,,1.31,3.0,insufficient,,,Safe,35.7,False,none
 463,Daman,"Dadra,Nagar Haveli,Daman and Diu",,False,gw_insufficient,Excess,23,IMD,,1.56,3.0,insufficient,,,Safe,62.85,False,
-464,Diu,"Dadra,Nagar Haveli,Daman and Diu",double_drought,True,,Normal,19,IMD,dry_spell,0.09,8.0,provisional,0.0,-14.45,Safe,48.52,False,none
+464,Diu,"Dadra,Nagar Haveli,Daman and Diu",double_drought,True,,Normal,19,IMD,dry_spell,0.09,8.0,provisional,0.0,-14.45,Safe,48.52,False,d0
 77,Central,Delhi,hidden_drought,True,,Normal,16,IMD,,-0.77,2.0,provisional,0.0,-13.86,Semi-critical,88.04,True,none
 78,East,Delhi,hidden_drought,True,,Normal,-15,IMD,,-0.43,2.0,provisional,0.0,-2.36,Over-exploited,104.51,False,none
-79,New Delhi,Delhi,fine,True,,Normal,-6,IMD,,0.12,2.0,provisional,100.0,1.22,Over-exploited,107.77,False,d0
+79,New Delhi,Delhi,fine,True,,Normal,-6,IMD,,0.12,2.0,provisional,100.0,1.22,Over-exploited,107.77,False,none
 80,North,Delhi,fine,True,,Normal,-13,gridded,,-0.22,2.0,provisional,67.0,-0.58,Safe,66.78,False,none
 81,North East,Delhi,,False,gw_insufficient,Normal,-12,IMD,,-0.85,2.0,insufficient,,,Over-exploited,107.33,False,none
 82,North West,Delhi,fine,True,,Normal,3,IMD,,0.09,2.0,provisional,67.0,-0.27,Semi-critical,84.36,False,none
@@ -179,15 +179,15 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 552,South Goa,Goa,buffered,True,,Deficient,-29,IMD,"deviation,spi",-1.65,1.0,provisional,42.0,-0.65,Safe,20.36,False,d3
 438,Ahmadabad,Gujarat,buffered,True,,Normal,1,IMD,dry_spell,0.38,5.0,provisional,50.0,-3.88,Semi-critical,79.14,True,none
 439,Amreli,Gujarat,double_drought,True,,Normal,0,IMD,dry_spell,0.13,5.0,provisional,17.0,-4.54,Safe,58.74,False,none
-440,Anand,Gujarat,fine,True,,Normal,9,IMD,,0.21,3.0,provisional,33.0,-2.12,Safe,29.91,False,none
-672,Arvalli,Gujarat,buffered,True,,Deficient,-36,IMD,deviation,-0.67,3.0,provisional,50.0,-7.4,Safe,45.13,False,none
-441,Banas Kantha,Gujarat,buffered,True,,Deficient,-26,IMD,deviation,-0.28,3.0,provisional,67.0,-2.05,Over-exploited,116.16,False,none
+440,Anand,Gujarat,fine,True,,Normal,9,IMD,,0.21,3.0,provisional,33.0,-2.12,Safe,29.91,False,d0
+672,Arvalli,Gujarat,buffered,True,,Deficient,-36,IMD,deviation,-0.67,3.0,provisional,50.0,-7.4,Safe,45.13,False,d0
+441,Banas Kantha,Gujarat,buffered,True,,Deficient,-26,IMD,deviation,-0.28,3.0,provisional,67.0,-2.05,Over-exploited,116.16,False,d0
 442,Bharuch,Gujarat,fine,True,,Excess,27,IMD,,0.52,3.0,provisional,50.0,-1.77,Safe,29.68,False,none
 443,Bhavnagar,Gujarat,buffered,True,,Normal,10,IMD,dry_spell,0.27,4.0,provisional,83.0,-0.35,Safe,47.07,False,none
 676,Botad,Gujarat,buffered,True,,Normal,3,IMD,dry_spell,0.4,4.0,provisional,67.0,-1.3,Safe,59.72,False,none
 668,Chhotaudepur,Gujarat,buffered,True,,Deficient,-30,IMD,"deviation,dry_spell",-0.77,5.0,provisional,50.0,-3.94,Safe,46.86,False,d1
 444,Dang,Gujarat,,False,gw_level_only,Normal,13,IMD,,1.24,3.0,level_only,,-0.17,Safe,13.23,False,none
-674,Devbhumi Dwarka,Gujarat,double_drought,True,,Large Deficient,-73,IMD,"deviation,spi,dry_spell",-1.48,6.0,provisional,0.0,,Semi-critical,72.73,False,d0
+674,Devbhumi Dwarka,Gujarat,double_drought,True,,Large Deficient,-73,IMD,"deviation,spi,dry_spell",-1.48,6.0,provisional,0.0,,Semi-critical,72.73,False,d1
 445,Dohad,Gujarat,buffered,True,,Deficient,-41,IMD,"deviation,spi,dry_spell",-1.09,5.0,provisional,67.0,-5.12,Safe,41.99,False,d1
 446,Gandhinagar,Gujarat,buffered,True,,Normal,-19,IMD,dry_spell,0.01,5.0,provisional,67.0,-0.9,Over-exploited,111.67,False,none
 675,Gir Somnath,Gujarat,double_drought,True,,Deficient,-28,IMD,"deviation,dry_spell",-0.3,6.0,provisional,0.0,-4.71,Safe,50.07,False,none
@@ -195,40 +195,40 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 448,Junagadh,Gujarat,buffered,True,,Deficient,-20,IMD,deviation,-0.45,3.0,provisional,100.0,5.86,Safe,48.71,False,d0
 449,Kachchh,Gujarat,buffered,True,,Deficient,-36,IMD,"deviation,dry_spell",-0.05,5.0,provisional,50.0,-2.03,Safe,52.53,True,none
 450,Kheda,Gujarat,fine,True,,Excess,28,IMD,,0.44,3.0,provisional,75.0,-1.24,Safe,43.94,False,none
-451,Mahesana,Gujarat,fine,True,,Normal,-18,IMD,,-0.13,3.0,provisional,67.0,-0.32,Over-exploited,107.98,False,none
-669,Mahisagar,Gujarat,fine,True,,Normal,-3,IMD,,-0.35,3.0,provisional,100.0,,Safe,52.5,False,d0
+451,Mahesana,Gujarat,fine,True,,Normal,-18,IMD,,-0.13,3.0,provisional,67.0,-0.32,Over-exploited,107.98,False,d0
+669,Mahisagar,Gujarat,fine,True,,Normal,-3,IMD,,-0.35,3.0,provisional,100.0,,Safe,52.5,False,d1
 673,Morbi,Gujarat,double_drought,True,,Normal,10,IMD,dry_spell,0.22,5.0,provisional,0.0,,Safe,51.65,False,none
-452,Narmada,Gujarat,buffered,True,,Normal,-3,IMD,dry_spell,-0.01,4.0,provisional,100.0,-17.5,Semi-critical,71.43,False,d0
+452,Narmada,Gujarat,buffered,True,,Normal,-3,IMD,dry_spell,-0.01,4.0,provisional,100.0,-17.5,Semi-critical,71.43,False,d1
 453,Navsari,Gujarat,hidden_drought,True,,Excess,30,IMD,,1.47,3.0,provisional,0.0,-1.92,Safe,31.6,False,none
-454,Panch Mahals,Gujarat,fine,True,,Normal,-11,IMD,,-0.33,3.0,provisional,25.0,-3.14,Safe,26.96,False,d0
+454,Panch Mahals,Gujarat,fine,True,,Normal,-11,IMD,,-0.33,3.0,provisional,25.0,-3.14,Safe,26.96,False,d1
 455,Patan,Gujarat,buffered,True,,Normal,-10,IMD,dry_spell,0.1,5.0,provisional,100.0,-0.07,Over-exploited,120.04,False,none
-456,Porbandar,Gujarat,double_drought,True,,Large Deficient,-61,IMD,deviation,-0.93,3.0,provisional,0.0,-3.26,Safe,56.43,False,d0
+456,Porbandar,Gujarat,double_drought,True,,Large Deficient,-61,IMD,deviation,-0.93,3.0,provisional,0.0,-3.26,Safe,56.43,False,d1
 457,Rajkot,Gujarat,buffered,True,,Deficient,-28,IMD,"deviation,dry_spell",-0.38,5.0,provisional,33.0,-1.05,Safe,66.44,False,none
-458,Sabar Kantha,Gujarat,double_drought,True,,Deficient,-34,IMD,deviation,-0.76,3.0,provisional,0.0,-2.77,Semi-critical,76.45,True,none
+458,Sabar Kantha,Gujarat,double_drought,True,,Deficient,-34,IMD,deviation,-0.76,3.0,provisional,0.0,-2.77,Semi-critical,76.45,True,d0
 459,Surat,Gujarat,hidden_drought,True,,Excess,23,IMD,,0.58,3.0,provisional,0.0,-0.75,Safe,45.96,True,none
 460,Surendranagar,Gujarat,double_drought,True,,Normal,5,gridded,dry_spell,0.26,5.0,provisional,17.0,-1.08,Safe,54.59,False,none
 641,Tapi,Gujarat,fine,True,,Normal,3,IMD,,0.46,3.0,provisional,100.0,0.59,Safe,39.79,False,d0
 461,Vadodara,Gujarat,buffered,True,,Deficient,-29,IMD,"deviation,dry_spell",-0.44,5.0,provisional,67.0,-1.66,Safe,66.51,True,d0
 462,Valsad,Gujarat,hidden_drought,True,,Excess,39,IMD,,1.45,3.0,provisional,0.0,-10.98,Safe,31.49,False,none
 58,Ambala,Haryana,,False,gw_insufficient,Deficient,-48,IMD,"deviation,spi",-1.25,3.0,insufficient,,,Over-exploited,126.64,False,d0
-59,Bhiwani,Haryana,,False,gw_level_only,Normal,-8,IMD,dry_spell,0.2,5.0,level_only,,,Critical,99.31,False,d0
+59,Bhiwani,Haryana,,False,gw_level_only,Normal,-8,IMD,dry_spell,0.2,5.0,level_only,,,Critical,99.31,False,none
 701,Charki Dadri,Haryana,,False,gw_insufficient,Normal,-13,IMD,dry_spell,0.32,4.0,insufficient,,,Over-exploited,136.6,False,none
 60,Faridabad,Haryana,,False,gw_insufficient,Normal,-5,IMD,,0.03,2.0,insufficient,,,Over-exploited,156.21,False,none
 61,Fatehabad,Haryana,,False,gw_insufficient,Normal,-10,IMD,,-0.53,3.0,insufficient,,,Over-exploited,183.79,False,none
 62,Gurugram,Haryana,,False,gw_insufficient,Normal,-2,IMD,,0.77,1.0,insufficient,,,Over-exploited,180.58,False,none
 63,Hisar,Haryana,,False,gw_insufficient,Deficient,-23,IMD,"deviation,dry_spell",-0.63,5.0,insufficient,,,Semi-critical,87.34,True,d0
 64,Jhajjar,Haryana,,False,gw_insufficient,Normal,-19,IMD,,0.07,1.0,insufficient,,,Safe,28.55,False,none
-65,Jind,Haryana,,False,gw_insufficient,Deficient,-57,IMD,"deviation,spi,dry_spell",-1.37,5.0,insufficient,,,Over-exploited,100.52,False,d0
+65,Jind,Haryana,,False,gw_insufficient,Deficient,-57,IMD,"deviation,spi,dry_spell",-1.37,5.0,insufficient,,,Over-exploited,100.52,False,none
 66,Kaithal,Haryana,,False,gw_insufficient,Deficient,-44,IMD,"deviation,spi",-1.1,3.0,insufficient,,,Over-exploited,186.06,False,none
 67,Karnal,Haryana,double_drought,True,,Deficient,-36,IMD,"deviation,spi",-1.12,3.0,provisional,0.0,-0.48,Over-exploited,166.82,False,none
-68,Kurukshetra,Haryana,double_drought,True,,Normal,-10,IMD,"spi,dry_spell",-1.17,4.0,provisional,0.0,-0.82,Over-exploited,205.68,False,d0
+68,Kurukshetra,Haryana,double_drought,True,,Normal,-10,IMD,"spi,dry_spell",-1.17,4.0,provisional,0.0,-0.82,Over-exploited,205.68,False,none
 69,Mahendragarh,Haryana,,False,gw_insufficient,Deficient,-24,IMD,deviation,-0.07,3.0,insufficient,,,Over-exploited,144.95,False,none
 604,Nuh,Haryana,,False,gw_insufficient,Normal,-4,IMD,,0.74,2.0,insufficient,,,Safe,62.27,True,none
 619,Palwal,Haryana,,False,gw_insufficient,Excess,20,IMD,,0.07,2.0,insufficient,,,Safe,66.41,True,none
 70,Panchkula,Haryana,,False,gw_insufficient,Normal,-19,IMD,,-0.34,2.0,insufficient,,,Safe,63.65,True,none
 71,Panipat,Haryana,,False,gw_insufficient,Deficient,-28,IMD,"deviation,spi",-1.32,3.0,insufficient,,,Over-exploited,208.32,False,d1
 72,Rewari,Haryana,,False,gw_insufficient,Normal,-13,IMD,,0.1,1.0,insufficient,,,Over-exploited,110.73,False,none
-73,Rohtak,Haryana,,False,gw_insufficient,Deficient,-47,IMD,deviation,-0.57,1.0,insufficient,,,Safe,32.26,False,d0
+73,Rohtak,Haryana,,False,gw_insufficient,Deficient,-47,IMD,deviation,-0.57,1.0,insufficient,,,Safe,32.26,False,none
 74,Sirsa,Haryana,,False,gw_level_only,Deficient,-55,IMD,"deviation,spi,dry_spell",-1.34,5.0,level_only,,,Over-exploited,161.25,False,d1
 75,Sonipat,Haryana,double_drought,True,,Deficient,-32,IMD,deviation,-0.87,2.0,provisional,0.0,-13.05,Semi-critical,83.79,True,none
 76,Yamunanagar,Haryana,buffered,True,,Normal,-15,IMD,spi,-1.06,2.0,provisional,67.0,3.75,Over-exploited,118.7,False,none
@@ -252,39 +252,39 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 626,Ganderbal,Jammu and Kashmir,,False,gw_insufficient,Excess,21,IMD,,-0.04,2.0,insufficient,,,Safe,45.65,False,none
 5,Jammu,Jammu and Kashmir,hidden_drought,True,,Normal,-14,IMD,,1.14,1.0,provisional,0.0,-3.29,Safe,32.7,False,none
 7,Kathua,Jammu and Kashmir,fine,True,,Normal,-10,IMD,,1.37,1.0,provisional,38.0,0.0,Safe,23.5,False,none
-620,Kishtwar,Jammu and Kashmir,,False,gw_insufficient,Deficient,-53,IMD,deviation,-0.53,3.0,insufficient,,,Safe,15.67,False,d0
+620,Kishtwar,Jammu and Kashmir,,False,gw_insufficient,Deficient,-53,IMD,deviation,-0.53,3.0,insufficient,,,Safe,15.67,False,none
 622,Kulgam,Jammu and Kashmir,,False,gw_insufficient,Normal,-11,IMD,,-0.41,3.0,insufficient,,,Safe,20.53,False,d0
 8,Kupwara,Jammu and Kashmir,,False,gw_insufficient,Normal,-10,IMD,dry_spell,-0.88,4.0,insufficient,,,Hilly area,,False,none
 10,Poonch,Jammu and Kashmir,fine,True,,Excess,27,IMD,,1.06,2.0,provisional,67.0,-1.19,Safe,16.52,False,none
 11,Pulwama,Jammu and Kashmir,,False,gw_insufficient,Excess,38,IMD,,0.66,2.0,insufficient,,,Safe,38.17,False,none
 12,Rajouri,Jammu and Kashmir,fine,True,,Normal,-2,IMD,,1.2,1.0,provisional,100.0,0.28,Safe,12.23,False,none
-621,Ramban,Jammu and Kashmir,,False,gw_insufficient,Normal,13,IMD,,0.46,2.0,insufficient,,,Safe,31.72,False,d1
+621,Ramban,Jammu and Kashmir,,False,gw_insufficient,Normal,13,IMD,,0.46,2.0,insufficient,,,Safe,31.72,False,d0
 627,Reasi,Jammu and Kashmir,fine,True,,Normal,-14,IMD,,1.89,0.0,provisional,33.0,-5.42,Safe,11.02,False,none
 624,Samba,Jammu and Kashmir,fine,True,,Normal,18,IMD,,1.43,1.0,provisional,67.0,-1.0,Safe,16.86,False,none
-625,Shopian,Jammu and Kashmir,,False,gw_insufficient,Deficient,-51,IMD,deviation,-0.95,3.0,insufficient,,,Safe,21.62,False,d0
-13,Srinagar,Jammu and Kashmir,,False,gw_insufficient,Normal,4,IMD,,0.39,2.0,insufficient,,,Safe,54.12,False,d0
+625,Shopian,Jammu and Kashmir,,False,gw_insufficient,Deficient,-51,IMD,deviation,-0.95,3.0,insufficient,,,Safe,21.62,False,none
+13,Srinagar,Jammu and Kashmir,,False,gw_insufficient,Normal,4,IMD,,0.39,2.0,insufficient,,,Safe,54.12,False,none
 14,Udhampur,Jammu and Kashmir,hidden_drought,True,,Excess,54,IMD,,0.96,1.0,provisional,0.0,-15.88,Safe,20.98,False,none
 322,Bokaro,Jharkhand,fine,True,,Normal,-3,IMD,,0.11,3.0,provisional,50.0,-0.83,Safe,58.44,True,none
 323,Chatra,Jharkhand,buffered,True,,Deficient,-27,IMD,deviation,-0.96,3.0,provisional,100.0,26.33,Safe,32.8,False,none
 324,Deoghar,Jharkhand,,False,gw_level_only,Deficient,-30,IMD,deviation,-0.62,1.0,level_only,,-4.38,Safe,55.63,False,none
 325,Dhanbad,Jharkhand,,False,gw_insufficient,Normal,3,IMD,,-0.06,1.0,insufficient,,,Semi-critical,72.18,True,none
-326,Dumka,Jharkhand,,False,gw_insufficient,Normal,1,IMD,,-0.93,1.0,insufficient,,,Safe,23.43,False,none
+326,Dumka,Jharkhand,,False,gw_insufficient,Normal,1,IMD,,-0.93,1.0,insufficient,,,Safe,23.43,False,d0
 327,East Singhbum,Jharkhand,fine,True,,Normal,10,IMD,,0.76,3.0,provisional,67.0,-1.85,Safe,24.67,True,none
 328,Garhwa,Jharkhand,,False,gw_insufficient,Deficient,-29,IMD,deviation,-0.32,3.0,insufficient,,,Safe,31.24,False,none
 329,Giridih,Jharkhand,,False,gw_insufficient,Normal,-18,IMD,spi,-1.08,1.0,insufficient,,,Safe,34.96,False,none
-330,Godda,Jharkhand,,False,gw_insufficient,Normal,-16,IMD,"spi,dry_spell",-2.41,5.0,insufficient,,,Safe,16.61,False,d1
+330,Godda,Jharkhand,,False,gw_insufficient,Normal,-16,IMD,"spi,dry_spell",-2.41,5.0,insufficient,,,Safe,16.61,False,d2
 331,Gumla,Jharkhand,buffered,True,,Deficient,-28,IMD,deviation,-0.05,2.0,provisional,50.0,35.98,Safe,17.1,False,none
 332,Hazaribagh,Jharkhand,,False,gw_insufficient,Normal,-18,IMD,spi,-1.06,3.0,insufficient,,,Safe,33.93,False,none
 333,Jamtara,Jharkhand,,False,gw_insufficient,Normal,1,IMD,,-0.09,1.0,insufficient,,,Safe,40.89,False,none
 606,Khunti,Jharkhand,,False,gw_insufficient,Normal,-1,IMD,,1.18,1.0,insufficient,,,Safe,22.88,False,none
-334,Koderma,Jharkhand,,False,gw_insufficient,Deficient,-23,IMD,"deviation,spi",-1.57,3.0,insufficient,,,Safe,44.16,False,none
+334,Koderma,Jharkhand,,False,gw_insufficient,Deficient,-23,IMD,"deviation,spi",-1.57,3.0,insufficient,,,Safe,44.16,False,d1
 335,Latehar,Jharkhand,,False,gw_insufficient,Excess,20,IMD,,0.19,2.0,insufficient,,,Safe,23.54,False,none
 336,Lohardaga,Jharkhand,,False,gw_insufficient,Normal,3,IMD,,-0.96,3.0,insufficient,,,Safe,19.54,False,none
-337,Pakur,Jharkhand,,False,gw_insufficient,Deficient,-55,IMD,"deviation,spi",-1.72,2.0,insufficient,,,Safe,16.9,False,d0
+337,Pakur,Jharkhand,,False,gw_insufficient,Deficient,-55,IMD,"deviation,spi",-1.72,2.0,insufficient,,,Safe,16.9,False,d2
 338,Palamu,Jharkhand,,False,gw_insufficient,Normal,-12,IMD,,-0.07,1.0,insufficient,,,Safe,33.06,False,none
 607,Ramgarh,Jharkhand,fine,True,,Normal,2,IMD,,0.36,3.0,provisional,100.0,26.14,Safe,69.11,True,none
 339,Ranchi,Jharkhand,fine,True,,Normal,11,IMD,,0.48,1.0,provisional,50.0,-0.83,Safe,38.3,True,none
-340,Sahebganj,Jharkhand,,False,gw_insufficient,Deficient,-59,IMD,"deviation,spi",-1.51,3.0,insufficient,,,Safe,11.09,False,none
+340,Sahebganj,Jharkhand,,False,gw_insufficient,Deficient,-59,IMD,"deviation,spi",-1.51,3.0,insufficient,,,Safe,11.09,False,d1
 341,Saraikela Kharsawan,Jharkhand,,False,gw_insufficient,Normal,11,gridded,,0.52,3.0,insufficient,,,Safe,30.65,False,none
 342,Simdega,Jharkhand,,False,gw_insufficient,Normal,0,IMD,,0.84,1.0,insufficient,,,Safe,18.35,False,none
 343,West Singhbhum,Jharkhand,,False,gw_level_only,Excess,38,IMD,,1.66,2.0,level_only,,,Safe,16.37,False,none
@@ -315,7 +315,7 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 547,Shivamogga,Karnataka,buffered,True,,Deficient,-57,IMD,"deviation,dry_spell",,4.0,provisional,33.0,-1.39,Safe,42.54,False,d1
 548,Tumakuru,Karnataka,buffered,False,,Deficient,-34,IMD,deviation,,3.0,short,84.0,-8.57,Critical,91.08,False,d1
 549,Udupi,Karnataka,double_drought,True,,Deficient,-30,IMD,deviation,-0.96,2.0,provisional,17.0,-2.46,Safe,33.0,False,d3
-550,Uttara Kannada,Karnataka,buffered,True,,Deficient,-30,IMD,"deviation,spi",-1.73,2.0,provisional,33.0,-1.76,Safe,31.52,False,d2
+550,Uttara Kannada,Karnataka,buffered,True,,Deficient,-30,IMD,"deviation,spi",-1.73,2.0,provisional,33.0,-1.76,Safe,31.52,False,d1
 738,Vijayanagar,Karnataka,double_drought,True,,Large Deficient,-62,IMD,deviation,,3.0,provisional,12.0,-2.01,Semi-critical,86.4,True,d2
 530,Vijayapura,Karnataka,buffered,False,,Deficient,-41,IMD,"deviation,spi",-1.5,3.0,short,32.0,-2.84,Safe,46.11,False,d2
 635,Yadgir,Karnataka,double_drought,True,,Deficient,-30,IMD,"deviation,spi",-1.05,3.0,provisional,0.0,-1.8,Safe,38.64,False,d1
@@ -334,17 +334,17 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 566,Thrissur,Kerala,double_drought,True,,Deficient,-36,IMD,"deviation,dry_spell",,4.0,provisional,8.0,-0.39,Safe,57.03,False,d1
 567,Wayanad,Kerala,hidden_drought,True,,Normal,2,IMD,,,2.0,provisional,0.0,-0.64,Safe,24.69,False,none
 6,Kargil,Ladakh,,False,gw_insufficient,Large Excess,90,IMD,"spi,dry_spell",-1.12,6.0,insufficient,,,Safe,36.1,False,d0
-9,Leh Ladakh,Ladakh,,False,gw_insufficient,Large Excess,120,IMD,spi,-1.13,2.0,insufficient,,,Safe,33.83,False,d0
+9,Leh Ladakh,Ladakh,,False,gw_insufficient,Large Excess,120,IMD,spi,-1.13,2.0,insufficient,,,Safe,33.83,False,none
 553,Lakshadweep District,Lakshadweep,,False,gw_insufficient,Deficient,-29,IMD,deviation,,,insufficient,,,,,,
 667,Agar Malwa,Madhya Pradesh,fine,True,,Normal,8,IMD,,0.49,2.0,provisional,50.0,-1.29,Critical,93.36,False,none
-639,Alirajpur,Madhya Pradesh,double_drought,True,,Deficient,-45,IMD,"deviation,spi,dry_spell",-1.63,5.0,provisional,0.0,-3.31,Safe,42.06,False,d1
+639,Alirajpur,Madhya Pradesh,double_drought,True,,Deficient,-45,IMD,"deviation,spi,dry_spell",-1.63,5.0,provisional,0.0,-3.31,Safe,42.06,False,d2
 390,Anuppur,Madhya Pradesh,fine,True,,Normal,17,IMD,,0.03,2.0,provisional,33.0,-0.74,Safe,27.8,False,none
 391,Ashoknagar,Madhya Pradesh,fine,True,,Normal,-9,IMD,,0.21,2.0,provisional,42.0,-0.44,Safe,61.02,False,none
 392,Balaghat,Madhya Pradesh,hidden_drought,True,,Normal,-6,IMD,,0.31,1.0,provisional,0.0,-0.82,Safe,24.23,False,none
 393,Barwani,Madhya Pradesh,,False,gw_insufficient,Normal,-11,IMD,,-0.33,3.0,insufficient,,,Semi-critical,71.61,True,d0
 394,Betul,Madhya Pradesh,double_drought,True,,Deficient,-31,IMD,"deviation,spi",-1.24,1.0,provisional,0.0,-1.84,Safe,52.03,False,d1
 395,Bhind,Madhya Pradesh,,False,gw_insufficient,Excess,36,IMD,,1.25,1.0,insufficient,,,Safe,32.41,False,none
-396,Bhopal,Madhya Pradesh,fine,True,,Normal,9,IMD,,-0.65,3.0,provisional,33.0,-0.89,Semi-critical,82.97,False,d0
+396,Bhopal,Madhya Pradesh,fine,True,,Normal,9,IMD,,-0.65,3.0,provisional,33.0,-0.89,Semi-critical,82.97,False,d1
 397,Burhanpur,Madhya Pradesh,,False,gw_insufficient,Normal,5,IMD,,-0.6,3.0,insufficient,,,Safe,69.78,False,d1
 398,Chhatarpur,Madhya Pradesh,fine,True,,Normal,17,IMD,,0.91,2.0,provisional,67.0,-0.05,Safe,65.06,False,none
 399,Chhindwara,Madhya Pradesh,double_drought,True,,Deficient,-21,IMD,"deviation,spi",-1.08,2.0,provisional,0.0,-2.76,Safe,59.99,True,d0
@@ -365,7 +365,7 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 415,Mandla,Madhya Pradesh,hidden_drought,True,,Normal,2,IMD,,0.28,1.0,provisional,0.0,-0.13,Safe,26.03,False,none
 416,Mandsaur,Madhya Pradesh,fine,True,,Normal,-9,IMD,,-0.2,2.0,provisional,33.0,-0.93,Critical,98.93,False,none
 417,Morena,Madhya Pradesh,,False,gw_insufficient,Normal,-9,IMD,,0.32,3.0,insufficient,,,Safe,42.24,False,none
-409,Narmadapuram,Madhya Pradesh,,False,gw_insufficient,Deficient,-34,IMD,deviation,-0.55,1.0,insufficient,,,Safe,27.16,False,none
+409,Narmadapuram,Madhya Pradesh,,False,gw_insufficient,Deficient,-34,IMD,deviation,-0.55,1.0,insufficient,,,Safe,27.16,False,d0
 418,Narsinghpur,Madhya Pradesh,fine,True,,Normal,-3,IMD,,-0.17,2.0,provisional,100.0,1.15,Safe,67.2,False,none
 419,Neemuch,Madhya Pradesh,hidden_drought,True,,Normal,-12,IMD,,-0.69,2.0,provisional,0.0,-1.67,Over-exploited,102.37,False,d0
 722,Niwari,Madhya Pradesh,hidden_drought,True,,Excess,59,IMD,,0.33,2.0,provisional,17.0,-0.47,Safe,68.52,False,none
@@ -426,37 +426,37 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 500,Yavatmal,Maharashtra,double_drought,True,,Deficient,-27,IMD,"deviation,spi,dry_spell",-1.06,5.0,provisional,0.0,-2.0,Safe,37.82,False,d2
 252,Bishnupur,Manipur,,False,gw_insufficient,Large Deficient,-63,IMD,"deviation,spi,dry_spell",-1.47,4.0,insufficient,,,Safe,9.06,False,d1
 253,Chandel,Manipur,,False,gw_insufficient,Deficient,-55,IMD,"deviation,spi,dry_spell",-1.25,4.0,insufficient,,,Hilly area,,False,d1
-254,Churachandpur,Manipur,,False,gw_insufficient,Deficient,-47,gridded,"deviation,spi,dry_spell",-1.66,4.0,insufficient,,,Safe,7.75,False,d2
+254,Churachandpur,Manipur,,False,gw_insufficient,Deficient,-47,gridded,"deviation,spi,dry_spell",-1.66,4.0,insufficient,,,Safe,7.75,False,d3
 255,Imphal East,Manipur,,False,gw_insufficient,Deficient,-36,IMD,deviation,-0.29,2.0,insufficient,,,Safe,9.76,False,none
-256,Imphal West,Manipur,,False,gw_insufficient,Deficient,-58,IMD,"deviation,spi",-1.02,2.0,insufficient,,,Safe,10.78,False,none
-713,Jiribam,Manipur,,False,gw_insufficient,Deficient,-33,gridded,"deviation,spi,dry_spell",-1.66,4.0,insufficient,,,,,,d0
+256,Imphal West,Manipur,,False,gw_insufficient,Deficient,-58,IMD,"deviation,spi",-1.02,2.0,insufficient,,,Safe,10.78,False,d0
+713,Jiribam,Manipur,,False,gw_insufficient,Deficient,-33,gridded,"deviation,spi,dry_spell",-1.66,4.0,insufficient,,,,,,d1
 711,Kakching,Manipur,,False,gw_insufficient,Deficient,-38,gridded,"deviation,spi,dry_spell",-1.14,4.0,insufficient,,,,,,d1
 717,Kamjong,Manipur,,False,gw_insufficient,Normal,-5,gridded,,0.1,2.0,insufficient,,,,,,none
-712,Kangpokpi,Manipur,,False,gw_insufficient,Normal,-11,gridded,,-0.5,2.0,insufficient,,,,,,none
-714,Noney,Manipur,,False,gw_insufficient,Deficient,-34,gridded,"deviation,spi",-1.35,2.0,insufficient,,,,,,d0
+712,Kangpokpi,Manipur,,False,gw_insufficient,Normal,-11,gridded,,-0.5,2.0,insufficient,,,,,,d0
+714,Noney,Manipur,,False,gw_insufficient,Deficient,-34,gridded,"deviation,spi",-1.35,2.0,insufficient,,,,,,d1
 715,Pherzawl,Manipur,,False,gw_insufficient,Deficient,-53,gridded,"deviation,spi,dry_spell",-3.01,6.0,insufficient,,,,,,d4
 257,Senapati,Manipur,,False,gw_insufficient,Normal,-18,IMD,,-0.16,1.0,insufficient,,,Hilly area,,False,none
-258,Tamenglong,Manipur,,False,gw_insufficient,Large Deficient,-61,IMD,deviation,-0.79,2.0,insufficient,,,Hilly area,,False,d0
-716,Tengnoupal,Manipur,,False,gw_insufficient,Deficient,-25,gridded,deviation,-0.45,2.0,insufficient,,,,,,none
-259,Thoubal,Manipur,,False,gw_insufficient,Deficient,-55,IMD,deviation,-0.91,2.0,insufficient,,,Safe,12.86,False,none
+258,Tamenglong,Manipur,,False,gw_insufficient,Large Deficient,-61,IMD,deviation,-0.79,2.0,insufficient,,,Hilly area,,False,d1
+716,Tengnoupal,Manipur,,False,gw_insufficient,Deficient,-25,gridded,deviation,-0.45,2.0,insufficient,,,,,,d0
+259,Thoubal,Manipur,,False,gw_insufficient,Deficient,-55,IMD,deviation,-0.91,2.0,insufficient,,,Safe,12.86,False,d0
 260,Ukhrul,Manipur,,False,gw_insufficient,Normal,-10,IMD,,-0.08,2.0,insufficient,,,Hilly area,,False,none
-273,East Garo Hills,Meghalaya,,False,gw_insufficient,Normal,-11,IMD,dry_spell,-0.87,5.0,insufficient,,,Safe,4.62,False,none
-657,East Jaintia Hills,Meghalaya,,False,gw_insufficient,Deficient,-52,IMD,deviation,-0.9,1.0,insufficient,,,Safe,1.83,False,d0
+273,East Garo Hills,Meghalaya,,False,gw_insufficient,Normal,-11,IMD,dry_spell,-0.87,5.0,insufficient,,,Safe,4.62,False,d0
+657,East Jaintia Hills,Meghalaya,,False,gw_insufficient,Deficient,-52,IMD,deviation,-0.9,1.0,insufficient,,,Safe,1.83,False,d1
 274,East Khasi Hills,Meghalaya,double_drought,True,,Deficient,-40,IMD,deviation,-0.91,2.0,provisional,0.0,-0.54,Safe,3.65,False,none
 740,Eastern West Khasi Hills,Meghalaya,,False,gw_insufficient,Normal,3,gridded,,0.2,1.0,insufficient,,,,,,none
 656,North Garo Hills,Meghalaya,buffered,True,,Deficient,-57,IMD,deviation,-0.94,2.0,provisional,50.0,5.36,Safe,6.9,False,d0
-276,Ri Bhoi,Meghalaya,buffered,True,,Deficient,-33,IMD,deviation,-0.28,2.0,provisional,50.0,-0.01,Safe,6.35,False,none
-277,South Garo Hills,Meghalaya,,False,gw_insufficient,Deficient,-32,gridded,"deviation,dry_spell",-0.56,5.0,insufficient,,,Safe,1.24,False,d0
+276,Ri Bhoi,Meghalaya,buffered,True,,Deficient,-33,IMD,deviation,-0.28,2.0,provisional,50.0,-0.01,Safe,6.35,False,d0
+277,South Garo Hills,Meghalaya,,False,gw_insufficient,Deficient,-32,gridded,"deviation,dry_spell",-0.56,5.0,insufficient,,,Safe,1.24,False,d1
 663,South West Garo Hills,Meghalaya,,False,gw_insufficient,Normal,-5,gridded,dry_spell,-0.01,6.0,insufficient,,,Safe,34.13,False,d1
 658,South West Khasi Hills,Meghalaya,,False,gw_insufficient,Large Excess,178,IMD,,-0.24,1.0,insufficient,,,Safe,1.06,False,none
 278,West Garo Hills,Meghalaya,buffered,True,,Large Deficient,-66,IMD,"deviation,dry_spell",-0.4,4.0,provisional,25.0,-0.13,Safe,18.87,False,d1
-275,West Jaintia Hills,Meghalaya,,False,gw_insufficient,Large Deficient,-74,IMD,deviation,-0.71,2.0,insufficient,,,Safe,6.23,False,none
+275,West Jaintia Hills,Meghalaya,,False,gw_insufficient,Large Deficient,-74,IMD,deviation,-0.71,2.0,insufficient,,,Safe,6.23,False,d0
 279,West Khasi Hills,Meghalaya,,False,gw_insufficient,Large Deficient,-60,IMD,deviation,-0.07,2.0,insufficient,,,Safe,1.57,False,none
-261,Aizawl,Mizoram,,False,gw_insufficient,Normal,-12,IMD,,-0.64,1.0,insufficient,,,Safe,14.9,False,d0
-262,Champhai,Mizoram,,False,gw_insufficient,Deficient,-30,IMD,deviation,-0.83,2.0,insufficient,,,Safe,3.16,False,d2
+261,Aizawl,Mizoram,,False,gw_insufficient,Normal,-12,IMD,,-0.64,1.0,insufficient,,,Safe,14.9,False,d1
+262,Champhai,Mizoram,,False,gw_insufficient,Deficient,-30,IMD,deviation,-0.83,2.0,insufficient,,,Safe,3.16,False,d3
 726,Hnahthial,Mizoram,,False,gw_insufficient,Large Excess,70,gridded,,0.93,0.0,insufficient,,,,,,none
 728,Khawzawl,Mizoram,,False,gw_insufficient,Deficient,-28,gridded,deviation,-0.98,2.0,insufficient,,,,,,d2
-263,Kolasib,Mizoram,,False,gw_insufficient,Normal,-1,IMD,,0.08,1.0,insufficient,,,Safe,1.28,False,none
+263,Kolasib,Mizoram,,False,gw_insufficient,Normal,-1,IMD,,0.08,1.0,insufficient,,,Safe,1.28,False,d0
 264,Lawngtlai,Mizoram,,False,gw_insufficient,Deficient,-28,IMD,deviation,1.37,0.0,insufficient,,,Safe,3.52,False,none
 265,Lunglei,Mizoram,,False,gw_insufficient,Deficient,-40,IMD,deviation,0.03,1.0,insufficient,,,Safe,4.31,False,none
 266,Mamit,Mizoram,,False,gw_insufficient,Normal,-11,IMD,,-0.04,1.0,insufficient,,,Safe,2.28,False,none
@@ -511,7 +511,7 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 373,Sundargarh,Odisha,,False,gw_insufficient,Excess,21,IMD,,1.47,2.0,insufficient,,,Safe,45.9,False,none
 598,Karaikal,Puducherry,double_drought,True,,Deficient,-32,IMD,"deviation,dry_spell",,4.0,provisional,12.0,-2.16,Safe,50.37,False,d0
 599,Mahe,Puducherry,,False,gw_insufficient,Large Deficient,-82,IMD,deviation,,2.0,insufficient,,,,,,
-600,Pondicherry,Puducherry,double_drought,True,,Deficient,-58,IMD,"deviation,dry_spell",,8.0,provisional,0.0,-1.48,Semi-critical,87.05,False,d0
+600,Pondicherry,Puducherry,double_drought,True,,Deficient,-58,IMD,"deviation,dry_spell",,8.0,provisional,0.0,-1.48,Semi-critical,87.05,False,d1
 601,Yanam,Puducherry,,False,gw_insufficient,Normal,12,IMD,,,2.0,insufficient,,,,,,none
 27,Amritsar,Punjab,,False,gw_insufficient,Normal,-19,IMD,,-0.25,3.0,insufficient,,,Over-exploited,148.78,False,none
 605,Barnala,Punjab,,False,gw_insufficient,Large Deficient,-63,IMD,deviation,-0.75,2.0,insufficient,,,Over-exploited,215.64,False,none
@@ -524,7 +524,7 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 33,Hoshiarpur,Punjab,,False,gw_insufficient,Deficient,-52,IMD,deviation,-0.32,1.0,insufficient,,,Over-exploited,118.84,False,none
 34,Jalandhar,Punjab,double_drought,True,,Deficient,-48,IMD,"deviation,spi,dry_spell",-1.73,4.0,provisional,0.0,-0.65,Over-exploited,273.27,False,d1
 35,Kapurthala,Punjab,,False,gw_insufficient,Large Deficient,-71,IMD,"deviation,spi,dry_spell",-1.47,4.0,insufficient,,,Over-exploited,250.65,False,d0
-36,Ludhiana,Punjab,double_drought,True,,Deficient,-49,IMD,"deviation,spi",-1.35,3.0,provisional,0.0,-1.19,Over-exploited,197.42,False,d1
+36,Ludhiana,Punjab,double_drought,True,,Deficient,-49,IMD,"deviation,spi",-1.35,3.0,provisional,0.0,-1.19,Over-exploited,197.42,False,d0
 737,Malerkotla,Punjab,buffered,True,,Deficient,-48,gridded,"deviation,spi",-1.12,2.0,provisional,50.0,-1.78,Over-exploited,281.75,False,d1
 37,Mansa,Punjab,double_drought,True,,Large Deficient,-72,IMD,"deviation,spi",-1.13,3.0,provisional,17.0,0.0,Over-exploited,109.82,False,none
 38,Moga,Punjab,buffered,True,,Deficient,-42,IMD,deviation,-0.95,3.0,provisional,42.0,-0.82,Over-exploited,221.67,False,none
@@ -534,18 +534,18 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 608,S.A.S Nagar,Punjab,buffered,True,,Deficient,-38,gridded,"deviation,spi",-1.46,2.0,provisional,25.0,-1.24,Over-exploited,118.32,False,none
 43,Sangrur,Punjab,,False,gw_insufficient,Deficient,-53,IMD,"deviation,spi",-1.22,2.0,insufficient,,,Over-exploited,308.96,False,none
 40,Shahid Bhagat Singh Nagar,Punjab,,False,gw_insufficient,Deficient,-54,IMD,"deviation,spi,dry_spell",-1.3,4.0,insufficient,,,Over-exploited,116.15,False,none
-39,Sri Muktsar Sahib,Punjab,double_drought,True,,Large Deficient,-68,IMD,"deviation,spi,dry_spell",-1.79,5.0,provisional,17.0,0.0,Safe,28.73,False,d1
+39,Sri Muktsar Sahib,Punjab,double_drought,True,,Large Deficient,-68,IMD,"deviation,spi,dry_spell",-1.79,5.0,provisional,17.0,0.0,Safe,28.73,False,d0
 609,Tarn Taran,Punjab,double_drought,True,,Deficient,-55,IMD,"deviation,spi,dry_spell",-1.69,7.0,provisional,8.0,-1.09,Over-exploited,195.6,False,d1
 86,Ajmer,Rajasthan,buffered,True,,Normal,-18,IMD,dry_spell,-0.72,4.0,provisional,61.0,-1.55,Over-exploited,131.92,False,none
 87,Alwar,Rajasthan,fine,True,,Normal,-7,IMD,,0.39,1.0,provisional,100.0,3.01,Over-exploited,182.17,False,none
 776,Anoopgarh,Rajasthan,fine,True,,Normal,-13,gridded,,-0.15,3.0,provisional,100.0,,,,,none
 775,Balotra,Rajasthan,buffered,False,,Deficient,-29,gridded,deviation,-0.5,3.0,short,21.0,-0.43,,,,d0
-88,Banswara,Rajasthan,double_drought,True,,Deficient,-41,IMD,"deviation,spi,dry_spell",-1.17,4.0,provisional,0.0,-3.49,Semi-critical,70.29,True,d0
+88,Banswara,Rajasthan,double_drought,True,,Deficient,-41,IMD,"deviation,spi,dry_spell",-1.17,4.0,provisional,0.0,-3.49,Semi-critical,70.29,True,d1
 89,Baran,Rajasthan,,False,gw_insufficient,Normal,-18,IMD,,-0.08,1.0,insufficient,,,Over-exploited,131.28,False,none
 90,Barmer,Rajasthan,buffered,True,,Deficient,-27,IMD,"deviation,dry_spell",-0.38,6.0,provisional,83.0,5.04,Over-exploited,131.01,False,d1
 774,Beawar,Rajasthan,buffered,True,,Deficient,-22,gridded,deviation,-0.51,3.0,provisional,100.0,,,,,none
 91,Bharatpur,Rajasthan,fine,True,,Excess,25,IMD,,0.82,2.0,provisional,100.0,1.01,Over-exploited,114.37,False,none
-92,Bhilwara,Rajasthan,buffered,True,,Deficient,-30,IMD,"deviation,spi",-1.01,2.0,provisional,83.0,-1.9,Over-exploited,142.91,False,none
+92,Bhilwara,Rajasthan,buffered,True,,Deficient,-30,IMD,"deviation,spi",-1.01,2.0,provisional,83.0,-1.9,Over-exploited,142.91,False,d0
 93,Bikaner,Rajasthan,double_drought,False,,Normal,-4,IMD,dry_spell,0.23,4.0,short,0.0,-26.91,Over-exploited,143.09,False,none
 94,Bundi,Rajasthan,,False,gw_level_only,Normal,-10,IMD,,-0.19,1.0,level_only,,-6.55,Critical,90.17,False,none
 95,Chittorgarh,Rajasthan,buffered,True,,Deficient,-24,IMD,deviation,-0.66,2.0,provisional,77.0,-0.29,Over-exploited,151.17,False,d0
@@ -555,10 +555,10 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 98,Dholpur,Rajasthan,fine,True,,Excess,26,IMD,,0.68,1.0,provisional,100.0,0.22,Over-exploited,126.71,False,none
 768,Didwana Kuchaman,Rajasthan,hidden_drought,True,,Normal,-6,gridded,,-0.01,3.0,provisional,0.0,-1.81,,,,none
 769,Dudu,Rajasthan,hidden_drought,True,,Normal,-19,gridded,,-0.41,2.0,provisional,0.0,-3.89,,,,none
-99,Dungarpur,Rajasthan,buffered,True,,Deficient,-28,IMD,deviation,-0.94,3.0,provisional,42.0,0.0,Safe,59.46,False,none
+99,Dungarpur,Rajasthan,buffered,True,,Deficient,-28,IMD,deviation,-0.94,3.0,provisional,42.0,0.0,Safe,59.46,False,d0
 100,Ganganagar,Rajasthan,buffered,True,,Normal,-13,IMD,dry_spell,0.04,6.0,provisional,100.0,,Safe,42.35,False,none
 771,Gangapurcity,Rajasthan,fine,True,,Normal,-3,gridded,,0.02,2.0,provisional,67.0,-1.9,,,,none
-101,Hanumangarh,Rajasthan,buffered,False,,Deficient,-41,IMD,"deviation,dry_spell",-0.78,5.0,short,22.0,0.04,Safe,64.36,False,d0
+101,Hanumangarh,Rajasthan,buffered,False,,Deficient,-41,IMD,"deviation,dry_spell",-0.78,5.0,short,22.0,0.04,Safe,64.36,False,none
 102,Jaipur,Rajasthan,buffered,False,,Normal,-19,IMD,dry_spell,-0.5,4.0,short,43.0,-0.85,Over-exploited,210.41,False,none
 783,Jaipur Gramin,Rajasthan,hidden_drought,False,,Normal,-10,gridded,,-0.16,3.0,short,17.0,0.4,,,,none
 103,Jaisalmer,Rajasthan,buffered,True,,Deficient,-50,IMD,deviation,-0.75,3.0,provisional,43.0,-0.02,Over-exploited,297.21,False,d0
@@ -574,11 +574,11 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 782,Kotputli-Behror,Rajasthan,fine,True,,Normal,-12,gridded,,-0.18,2.0,provisional,58.0,-0.67,,,,none
 110,Nagaur,Rajasthan,fine,True,,Normal,-11,IMD,,-0.14,3.0,provisional,100.0,0.73,Over-exploited,177.23,False,none
 773,Neem Ka Thana,Rajasthan,fine,True,,Normal,-3,gridded,,0.03,2.0,provisional,100.0,1.5,,,,none
-111,Pali,Rajasthan,buffered,True,,Deficient,-54,IMD,"deviation,spi,dry_spell",-1.33,5.0,provisional,100.0,,Over-exploited,153.49,False,d0
+111,Pali,Rajasthan,buffered,True,,Deficient,-54,IMD,"deviation,spi,dry_spell",-1.33,5.0,provisional,100.0,,Over-exploited,153.49,False,d1
 772,Phalodi,Rajasthan,double_drought,True,,Normal,-5,gridded,dry_spell,0.03,4.0,provisional,0.0,-2.9,,,,none
 629,Pratapgarh,Rajasthan,,False,gw_insufficient,Normal,-11,gridded,,-0.25,2.0,insufficient,,,Over-exploited,117.87,False,none
 112,Rajsamand,Rajasthan,double_drought,True,,Deficient,-33,IMD,"deviation,spi,dry_spell",-1.05,6.0,provisional,0.0,-11.84,Over-exploited,116.34,False,d0
-777,Salumbar,Rajasthan,,False,gw_insufficient,Normal,-9,gridded,,-0.2,3.0,insufficient,,,,,,none
+777,Salumbar,Rajasthan,,False,gw_insufficient,Normal,-9,gridded,,-0.2,3.0,insufficient,,,,,,d0
 779,Sanchor,Rajasthan,,False,gw_insufficient,Deficient,-55,gridded,"deviation,dry_spell",-0.89,6.0,insufficient,,,,,,d1
 113,Sawai Madhopur,Rajasthan,hidden_drought,True,,Normal,-13,IMD,,-0.19,2.0,provisional,0.0,-21.11,Over-exploited,148.09,False,none
 780,Shahpura,Rajasthan,fine,True,,Normal,-17,gridded,,-0.56,2.0,provisional,33.0,-9.25,,,,none
@@ -594,30 +594,30 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 742,Soreng,Sikkim,,False,gw_insufficient,Normal,-1,gridded,,-0.0,1.0,insufficient,,,Safe,7.89,False,none
 610,Ariyalur,Tamil Nadu,buffered,True,,Deficient,-56,IMD,"deviation,dry_spell",,8.0,provisional,33.0,-0.97,Safe,53.3,False,d1
 730,Chengalpattu,Tamil Nadu,buffered,True,,Large Deficient,-62,IMD,"deviation,dry_spell",,7.0,provisional,25.0,-0.87,Safe,65.14,False,d3
-568,Chennai,Tamil Nadu,buffered,True,,Deficient,-45,IMD,deviation,,2.0,provisional,33.0,-0.24,Over-exploited,120.62,False,d0
+568,Chennai,Tamil Nadu,buffered,True,,Deficient,-45,IMD,deviation,,2.0,provisional,33.0,-0.24,Over-exploited,120.62,False,d1
 569,Coimbatore,Tamil Nadu,fine,False,,Normal,18,IMD,,,2.0,full,83.0,0.0,Critical,98.23,False,d0
 570,Cuddalore,Tamil Nadu,double_drought,False,,Deficient,-54,IMD,"deviation,dry_spell",,8.0,short,12.0,-3.33,Safe,56.91,True,d1
 571,Dharmapuri,Tamil Nadu,buffered,True,,Deficient,-21,IMD,deviation,,2.0,provisional,50.0,-1.52,Semi-critical,86.77,True,none
 572,Dindigul,Tamil Nadu,buffered,False,,Normal,-11,IMD,dry_spell,,4.0,short,61.0,-1.5,Over-exploited,115.68,False,d0
 573,Erode,Tamil Nadu,fine,False,,Normal,12,IMD,,,2.0,short,35.0,-1.28,Semi-critical,75.85,True,d0
 729,Kallakurichi,Tamil Nadu,hidden_drought,False,,Normal,-18,IMD,,,3.0,full,5.0,-0.98,Semi-critical,80.11,True,d1
-574,Kanchipuram,Tamil Nadu,double_drought,True,,Deficient,-57,IMD,deviation,,3.0,provisional,12.0,-0.95,Safe,46.43,False,d1
+574,Kanchipuram,Tamil Nadu,double_drought,True,,Deficient,-57,IMD,deviation,,3.0,provisional,12.0,-0.95,Safe,46.43,False,d2
 575,Kanniyakumari,Tamil Nadu,hidden_drought,True,,Normal,-7,IMD,,,2.0,provisional,6.0,-0.36,Safe,14.11,False,none
 576,Karur,Tamil Nadu,buffered,True,,Deficient,-24,IMD,"deviation,dry_spell",,4.0,provisional,33.0,-0.25,Critical,99.64,False,d1
 577,Krishnagiri,Tamil Nadu,fine,False,,Normal,-18,IMD,,,1.0,full,40.0,-1.77,Critical,97.13,False,none
 578,Madurai,Tamil Nadu,buffered,False,,Deficient,-37,IMD,"deviation,dry_spell",,4.0,short,53.0,-1.36,Safe,64.75,True,d1
 735,Mayiladuthurai,Tamil Nadu,double_drought,True,,Deficient,-54,IMD,"deviation,dry_spell",,6.0,provisional,0.0,-0.63,Over-exploited,114.11,False,d1
-579,Nagapattinam,Tamil Nadu,double_drought,True,,Deficient,-47,IMD,"deviation,dry_spell",,6.0,provisional,17.0,-2.77,Saline,-100000.0,False,d0
+579,Nagapattinam,Tamil Nadu,double_drought,True,,Deficient,-47,IMD,"deviation,dry_spell",,6.0,provisional,17.0,-2.77,Saline,-100000.0,False,d1
 580,Namakkal,Tamil Nadu,fine,True,,Normal,0,IMD,,,3.0,provisional,33.0,-0.28,Over-exploited,121.7,False,d0
-581,Perambalur,Tamil Nadu,buffered,True,,Deficient,-21,IMD,"deviation,dry_spell",,6.0,provisional,35.0,-3.68,Over-exploited,114.65,False,d0
+581,Perambalur,Tamil Nadu,buffered,True,,Deficient,-21,IMD,"deviation,dry_spell",,6.0,provisional,35.0,-3.68,Over-exploited,114.65,False,d1
 582,Pudukkottai,Tamil Nadu,double_drought,True,,Deficient,-50,IMD,"deviation,dry_spell",,5.0,provisional,5.0,-2.57,Safe,49.03,False,d2
-583,Ramanathapuram,Tamil Nadu,hidden_drought,True,,Normal,-12,IMD,,,2.0,provisional,0.0,-2.02,Safe,13.2,False,d0
+583,Ramanathapuram,Tamil Nadu,hidden_drought,True,,Normal,-12,IMD,,,2.0,provisional,0.0,-2.02,Safe,13.2,False,d1
 731,Ranipet,Tamil Nadu,buffered,True,,Deficient,-28,IMD,"deviation,dry_spell",,5.0,provisional,42.0,-3.36,Semi-critical,82.55,True,d1
 584,Salem,Tamil Nadu,buffered,False,,Deficient,-26,IMD,deviation,,2.0,full,64.0,-0.76,Over-exploited,150.56,False,d1
 585,Sivaganga,Tamil Nadu,buffered,True,,Deficient,-38,IMD,deviation,,2.0,provisional,33.0,0.04,Safe,26.05,False,d1
 733,Tenkasi,Tamil Nadu,fine,False,,Normal,-16,IMD,,,2.0,short,25.0,-1.43,Semi-critical,77.44,True,d0
 586,Thanjavur,Tamil Nadu,double_drought,True,,Large Deficient,-64,IMD,"deviation,dry_spell",,8.0,provisional,0.0,-7.76,Over-exploited,102.09,False,d2
-587,The Nilgiris,Tamil Nadu,buffered,True,,Normal,0,IMD,dry_spell,,4.0,provisional,50.0,1.4,Safe,9.52,False,d0
+587,The Nilgiris,Tamil Nadu,buffered,True,,Normal,0,IMD,dry_spell,,4.0,provisional,50.0,1.4,Safe,9.52,False,none
 588,Theni,Tamil Nadu,buffered,True,,Deficient,-31,IMD,deviation,,2.0,provisional,29.0,-0.98,Semi-critical,75.28,True,d1
 589,Thiruvallur,Tamil Nadu,buffered,True,,Deficient,-38,IMD,deviation,,3.0,provisional,29.0,-1.93,Safe,57.03,False,d1
 590,Thiruvarur,Tamil Nadu,buffered,True,,Deficient,-57,IMD,"deviation,dry_spell",,8.0,provisional,33.0,-6.57,Safe,54.77,True,d1
@@ -639,13 +639,13 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 687,Jayashankar Bhupalapally,Telangana,hidden_drought,True,,Normal,-11,IMD,,-0.09,2.0,provisional,0.0,-2.88,Safe,43.63,False,none
 695,Jogulamba Gadwal,Telangana,double_drought,True,,Deficient,-45,IMD,"deviation,spi,dry_spell",-1.6,6.0,provisional,0.0,-2.12,Safe,28.29,False,d2
 685,Kamareddy,Telangana,fine,True,,Normal,8,IMD,,0.28,2.0,provisional,33.0,-4.76,Safe,48.19,False,d0
-508,Karimnagar,Telangana,double_drought,True,,Normal,-1,IMD,dry_spell,-0.23,5.0,provisional,0.0,-1.49,Safe,37.0,False,d0
+508,Karimnagar,Telangana,double_drought,True,,Normal,-1,IMD,dry_spell,-0.23,5.0,provisional,0.0,-1.49,Safe,37.0,False,d1
 509,Khammam,Telangana,hidden_drought,True,,Normal,-17,IMD,,-0.22,2.0,provisional,0.0,-1.8,Safe,41.18,True,none
 699,Kumuram Bheem Asifabad,Telangana,fine,True,,Normal,13,IMD,,-0.15,2.0,provisional,33.0,-0.19,Safe,22.04,False,d1
 688,Mahabubabad,Telangana,hidden_drought,True,,Normal,-19,IMD,,-0.36,2.0,provisional,0.0,-3.28,Safe,53.86,False,none
-512,Mahabubnagar,Telangana,double_drought,True,,Deficient,-21,IMD,deviation,-0.97,3.0,provisional,0.0,-2.45,Semi-critical,73.56,True,d1
+512,Mahabubnagar,Telangana,double_drought,True,,Deficient,-21,IMD,deviation,-0.97,3.0,provisional,0.0,-2.45,Semi-critical,73.56,True,d2
 684,Mancherial,Telangana,hidden_drought,True,,Normal,11,IMD,,-0.24,2.0,provisional,17.0,-1.26,Safe,37.83,False,d0
-513,Medak,Telangana,hidden_drought,True,,Normal,-9,IMD,,0.29,2.0,provisional,0.0,-3.96,Safe,65.68,False,none
+513,Medak,Telangana,hidden_drought,True,,Normal,-9,IMD,,0.29,2.0,provisional,0.0,-3.96,Safe,65.68,False,d0
 700,Medchal Malkajgiri,Telangana,double_drought,True,,Deficient,-41,IMD,"deviation,spi",-1.23,2.0,provisional,0.0,-7.24,Semi-critical,71.26,True,d0
 720,Mulugu,Telangana,fine,True,,Normal,1,IMD,,-0.66,2.0,provisional,33.0,-0.82,Safe,28.82,False,none
 694,Nagarkurnool,Telangana,buffered,True,,Deficient,-27,IMD,deviation,-0.9,3.0,provisional,32.0,-4.95,Safe,38.11,False,d1
@@ -654,15 +654,15 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 680,Nirmal,Telangana,double_drought,True,,Deficient,-51,IMD,"deviation,spi,dry_spell",-1.19,5.0,provisional,0.0,-5.87,Safe,35.89,False,d2
 516,Nizamabad,Telangana,hidden_drought,True,,Normal,-14,IMD,,-0.19,2.0,provisional,0.0,-3.96,Safe,51.05,True,d2
 682,Peddapalli,Telangana,fine,True,,Normal,-9,IMD,,-0.05,2.0,provisional,83.0,-0.12,Safe,48.79,False,d1
-683,Rajanna Sircilla,Telangana,hidden_drought,True,,Normal,4,IMD,,0.21,2.0,provisional,0.0,-2.03,Safe,68.09,False,d0
+683,Rajanna Sircilla,Telangana,hidden_drought,True,,Normal,4,IMD,,0.21,2.0,provisional,0.0,-2.03,Safe,68.09,False,d1
 518,Ranga Reddy,Telangana,double_drought,True,,Deficient,-30,IMD,"deviation,spi",-1.28,2.0,provisional,0.0,-5.94,Safe,62.72,True,d1
 691,Sangareddy,Telangana,buffered,False,,Deficient,-34,IMD,deviation,-0.74,2.0,short,61.0,-2.1,Safe,45.63,True,d1
-692,Siddipet,Telangana,fine,True,,Normal,6,IMD,,0.05,2.0,provisional,33.0,-2.29,Safe,67.94,False,d0
+692,Siddipet,Telangana,fine,True,,Normal,6,IMD,,0.05,2.0,provisional,33.0,-2.29,Safe,67.94,False,d1
 696,Suryapet,Telangana,double_drought,True,,Deficient,-22,IMD,"deviation,dry_spell",-0.63,4.0,provisional,0.0,-1.6,Safe,40.99,False,d1
 698,Vikarabad,Telangana,double_drought,True,,Deficient,-27,IMD,deviation,-0.72,3.0,provisional,0.0,-5.32,Safe,62.39,False,d1
-693,Wanaparthy,Telangana,double_drought,True,,Deficient,-35,IMD,deviation,-0.9,3.0,provisional,17.0,-2.95,Safe,43.64,False,d0
+693,Wanaparthy,Telangana,double_drought,True,,Deficient,-35,IMD,deviation,-0.9,3.0,provisional,17.0,-2.95,Safe,43.64,False,d1
 522,Warangal,Telangana,buffered,True,,Deficient,-38,IMD,deviation,-0.89,2.0,provisional,33.0,-0.83,Safe,56.3,False,d1
-697,Yadadri Bhuvanagiri,Telangana,double_drought,False,,Deficient,-35,IMD,deviation,-0.61,2.0,short,0.0,-4.19,Safe,65.41,True,d0
+697,Yadadri Bhuvanagiri,Telangana,double_drought,False,,Deficient,-35,IMD,deviation,-0.61,2.0,short,0.0,-4.19,Safe,65.41,True,d1
 269,Dhalai,Tripura,,False,gw_insufficient,Normal,-13,IMD,,0.11,1.0,insufficient,,,Safe,8.36,False,none
 654,Gomati,Tripura,,False,gw_insufficient,Deficient,-23,IMD,deviation,-0.84,3.0,insufficient,,,Safe,4.64,False,none
 652,Khowai,Tripura,fine,True,,Normal,-2,IMD,,0.13,3.0,provisional,33.0,-0.15,Safe,7.51,False,none
@@ -766,19 +766,19 @@ dist_lgd,district,state,quadrant,provisional,why_none,rain_category,rain_departu
 307,Birbhum,West Bengal,fine,True,,Normal,-14,IMD,,-0.85,2.0,provisional,67.0,-0.01,Safe,35.21,False,none
 308,Coochbehar,West Bengal,,False,gw_insufficient,Normal,-15,IMD,,-0.07,3.0,insufficient,,,Safe,47.11,False,d3
 309,Darjeeling,West Bengal,,False,gw_insufficient,Deficient,-21,IMD,"deviation,spi",-1.29,1.0,insufficient,,,Safe,9.74,False,none
-310,Dinajpur Dakshin,West Bengal,buffered,True,,Deficient,-25,IMD,"deviation,spi",-1.22,3.0,provisional,25.0,0.75,Safe,61.54,False,none
-311,Dinajpur Uttar,West Bengal,,False,gw_insufficient,Deficient,-33,IMD,"deviation,spi",-1.66,3.0,insufficient,,,Safe,47.52,False,d0
+310,Dinajpur Dakshin,West Bengal,buffered,True,,Deficient,-25,IMD,"deviation,spi",-1.22,3.0,provisional,25.0,0.75,Safe,61.54,False,d1
+311,Dinajpur Uttar,West Bengal,,False,gw_insufficient,Deficient,-33,IMD,"deviation,spi",-1.66,3.0,insufficient,,,Safe,47.52,False,d1
 312,Hooghly,West Bengal,hidden_drought,True,,Normal,2,IMD,,0.49,0.0,provisional,17.0,-0.73,Safe,55.23,False,none
 313,Howrah,West Bengal,,False,gw_insufficient,Normal,10,IMD,,0.92,0.0,insufficient,,,Safe,24.33,False,none
 314,Jalpaiguri,West Bengal,,False,gw_insufficient,Deficient,-26,IMD,deviation,-0.49,2.0,insufficient,,,Safe,12.82,False,d1
 703,Jhargram,West Bengal,,False,gw_insufficient,Normal,1,IMD,,1.2,1.0,insufficient,,,Safe,25.54,False,none
-702,Kalimpong,West Bengal,,False,gw_insufficient,Normal,-19,IMD,spi,-1.45,3.0,insufficient,,,Safe,3.19,False,none
+702,Kalimpong,West Bengal,,False,gw_insufficient,Normal,-19,IMD,spi,-1.45,3.0,insufficient,,,Safe,3.19,False,d0
 315,Kolkata,West Bengal,,False,gw_insufficient,Excess,28,IMD,,-0.18,1.0,insufficient,,,Saline,-100000.0,False,none
-316,Maldah,West Bengal,,False,gw_level_only,Deficient,-29,IMD,"deviation,spi",-1.15,2.0,level_only,,-0.37,Safe,34.71,False,none
+316,Maldah,West Bengal,,False,gw_level_only,Deficient,-29,IMD,"deviation,spi",-1.15,2.0,level_only,,-0.37,Safe,34.71,False,d0
 317,Medinipur East,West Bengal,hidden_drought,True,,Excess,48,IMD,,1.86,0.0,provisional,0.0,-0.49,Safe,37.31,False,none
 318,Medinipur West,West Bengal,fine,True,,Excess,40,IMD,,0.99,0.0,provisional,83.0,0.91,Safe,53.84,False,none
-319,Murshidabad,West Bengal,double_drought,True,,Normal,-16,IMD,spi,-1.12,2.0,provisional,0.0,-0.85,Safe,60.25,True,none
+319,Murshidabad,West Bengal,double_drought,True,,Normal,-16,IMD,spi,-1.12,2.0,provisional,0.0,-0.85,Safe,60.25,True,d1
 320,Nadia,West Bengal,buffered,True,,Deficient,-22,IMD,deviation,-0.47,1.0,provisional,50.0,-0.21,Semi-critical,81.39,True,none
 704,Paschim Bardhaman,West Bengal,,False,gw_level_only,Normal,18,IMD,,-0.13,1.0,level_only,,0.16,Safe,57.26,False,none
-306,Purba Bardhaman,West Bengal,hidden_drought,True,,Normal,-4,IMD,,-0.84,1.0,provisional,0.0,-0.58,Safe,53.95,False,none
+306,Purba Bardhaman,West Bengal,hidden_drought,True,,Normal,-4,IMD,,-0.84,1.0,provisional,0.0,-0.58,Safe,53.95,False,d1
 321,Purulia,West Bengal,fine,True,,Normal,-10,IMD,,0.19,1.0,provisional,25.0,-0.4,Safe,13.81,False,none
