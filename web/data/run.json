@@ -1,19 +1,19 @@
 {
- "run_at_utc":"2026-12-26 17:56",
+ "run_at_utc":"2026-12-27 18:23",
  "publish":true,
  "steps":{
   "rain_official":{
    "ok":false,
-   "error":"ConnectTimeout: HTTPSConnectionPool(host='mausam.imd.gov.in', port=443): Max retries exceeded with url: /Rainfall/DISTRICT_RAINFALL_DISTRIBUTION_COUNTRY_INDIA_cd.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='mausam.imd.gov.in', port=443) at 0x7ff142706cd0>, 'Connection to mausam.imd.gov.",
+   "error":"ConnectTimeout: HTTPSConnectionPool(host='mausam.imd.gov.in', port=443): Max retries exceeded with url: /Rainfall/DISTRICT_RAINFALL_DISTRIBUTION_COUNTRY_INDIA_cd.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='mausam.imd.gov.in', port=443) at 0x7fdb4392d950>, 'Connection to mausam.imd.gov.",
    "seconds":135
   },
   "rain":{
    "ok":true,
-   "seconds":15
+   "seconds":17
   },
   "groundwater":{
    "ok":true,
-   "seconds":164
+   "seconds":169
   },
   "idm":{
    "ok":true,
@@ -25,7 +25,7 @@
   },
   "history":{
    "ok":true,
-   "seconds":310
+   "seconds":501
   },
   "check":{
    "ok":true,
